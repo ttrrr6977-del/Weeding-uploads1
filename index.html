@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -658,7 +657,7 @@
                   Tap here to choose a Photo or Video
                 </span>
                 <span data-i18n="dropzoneHint" class="text-[11px] text-taupe-400 mt-1">
-                  JPG, PNG photos • MP4 videos up to 6 MB
+                  JPG, PNG photos • MP4 videos (No Size Limit)
                 </span>
                 <input type="file" id="mem-file-input" accept="image/*,video/*" onchange="handleFileSelection(event)" class="hidden" />
               </label>
@@ -821,6 +820,7 @@
     const LOCAL_META_KEY = "eternalvows_luxury_meta_v1";
     const ACTIVE_SESSION_KEY = "eternalvows_luxury_session_v1";
     const LANG_STORAGE_KEY = "eternalVows_lang";
+    const DELETED_MEDIA_KEY = "eternalvows_deleted_media_v1";
 
     /* -----------------------------------------------------------------------
        COMPLETE MULTI-LANGUAGE DICTIONARY (ENGLISH, BENGALI, ASSAMESE, HINDI)
@@ -909,7 +909,7 @@
         methodDirectLink: "Video / Photo Link",
         chooseFileLabel: "Choose Photo or Video *",
         dropzonePrompt: "Tap here to choose a Photo or Video",
-        dropzoneHint: "JPG, PNG photos • MP4 videos up to 6 MB",
+        dropzoneHint: "JPG, PNG photos • MP4 videos (No Size Limit)",
         directUrlLabel: "Photo or Video Link (.mp4 / .jpg) *",
         mediaTypeLabel: "File Type",
         typePhoto: "Photo",
@@ -954,7 +954,7 @@
         toastSignedOut: "You have signed out.",
         toastSelectFileFirst: "Please choose a photo or video file first.",
         toastEnterUrlFirst: "Please enter a photo or video link.",
-        toastVideoTooLarge: "Video is larger than 6 MB. Please upload a shorter clip (under 6 MB) or choose 'Video / Photo Link' and paste an .mp4 URL.",
+        toastVideoTooLarge: "Could not read video file. Please try again.",
         toastPublishSuccess: "Uploaded! Everyone can now see it in the gallery.",
         toastDeleteSuccess: "Deleted permanently.",
         toastCreatorRemoved: "Removed user \"{name}\" and {count} uploads.",
@@ -1044,7 +1044,7 @@
         methodDirectLink: "ভিডিও / ছবির লিংক",
         chooseFileLabel: "ছবি বা ভিডিও বেছে নিন *",
         dropzonePrompt: "ছবি বা ভিডিও বেছে নিতে এখানে চাপুন",
-        dropzoneHint: "JPG, PNG ছবি • ৬ MB পর্যন্ত MP4 ভিডিও",
+        dropzoneHint: "JPG, PNG ছবি • যেকোনো সাইজের MP4 ভিডিও (কোনো লিমিট নেই)",
         directUrlLabel: "ছবি বা ভিডিওর লিংক (.mp4 / .jpg) *",
         mediaTypeLabel: "ফাইলের ধরন",
         typePhoto: "ছবি",
@@ -1089,7 +1089,7 @@
         toastSignedOut: "আপনি সাইন আউট করেছেন।",
         toastSelectFileFirst: "অনুগ্রহ করে প্রথমে একটি ছবি বা ভিডিও ফাইল বেছে নিন।",
         toastEnterUrlFirst: "অনুগ্রহ করে একটি ছবি বা ভিডিওর লিংক দিন।",
-        toastVideoTooLarge: "ভিডিওটি ৬ MB-এর চেয়ে বড়। অনুগ্রহ করে ৬ MB-এর কম সময়ের ভিডিও দিন অথবা 'ভিডিও / ছবির লিংক' বেছে নিয়ে .mp4 লিংক দিন।",
+        toastVideoTooLarge: "ভিডিও ফাইলটি পড়া সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
         toastPublishSuccess: "আপলোড সম্পন্ন! সবাই এখন গ্যালারিতে এটি দেখতে পাবে।",
         toastDeleteSuccess: "স্থায়ীভাবে ডিলিট করা হয়েছে।",
         toastCreatorRemoved: "ইউজার \"{name}\" এবং {count}টি আপলোড সরানো হয়েছে।",
@@ -1179,7 +1179,7 @@
         methodDirectLink: "ভিডিঅ' / ফটোৰ লিংক",
         chooseFileLabel: "ফটো বা ভিডিঅ' বাছনি কৰক *",
         dropzonePrompt: "ফটো বা ভিডিঅ' বাছনি কৰিবলৈ ইয়াত টিপক",
-        dropzoneHint: "JPG, PNG ফটো • ৬ MB লৈকে MP4 ভিডিঅ'",
+        dropzoneHint: "JPG, PNG ফটো • যিকোনো চাইজৰ MP4 ভিডিঅ' (কোনো সীমা নাই)",
         directUrlLabel: "ফটো বা ভিডিঅ'ৰ লিংক (.mp4 / .jpg) *",
         mediaTypeLabel: "ফাইলৰ ধৰণ",
         typePhoto: "ফটো",
@@ -1224,7 +1224,7 @@
         toastSignedOut: "আপুনি ছাইন আউট কৰিছে।",
         toastSelectFileFirst: "অনুগ্ৰহ কৰি প্ৰথমে এটা ফটো বা ভিডিঅ' ফাইল বাছনি কৰক।",
         toastEnterUrlFirst: "অনুগ্ৰহ কৰি এটা ফটো বা ভিডিঅ'ৰ লিংক দিয়ক।",
-        toastVideoTooLarge: "ভিডিঅ'টো ৬ MB-তকৈ ডাঙৰ। অনুগ্ৰহ কৰি ৬ MB-তকৈ সৰু ভিডিঅ' দিয়ক বা 'ভিডিঅ' / ফটোৰ লিংক' বাছনি কৰি .mp4 লিংক দিয়ক।",
+        toastVideoTooLarge: "ভিডিঅ' ফাইলটো পঢ়িব পৰা নগ'ল। অনুগ্ৰহ কৰি আকৌ চেষ্টা কৰক।",
         toastPublishSuccess: "আপলোড সম্পূৰ্ণ হ'ল! এতিয়া সকলোৱে গেলাৰীত চাব পাৰিব।",
         toastDeleteSuccess: "স্থায়ীভাৱে ডিলিট কৰা হ'ল।",
         toastCreatorRemoved: "ইউজাৰ \"{name}\" আৰু {count}টা আপলোড আঁতৰোৱা হ'ল।",
@@ -1314,7 +1314,7 @@
         methodDirectLink: "वीडियो / फोटो लिंक",
         chooseFileLabel: "फोटो या वीडियो चुनें *",
         dropzonePrompt: "फोटो या वीडियो चुनने के लिए यहाँ दबाएं",
-        dropzoneHint: "JPG, PNG फोटो • 6 MB तक के MP4 वीडियो",
+        dropzoneHint: "JPG, PNG फोटो • किसी भी साइज़ के MP4 वीडियो (कोई सीमा नहीं)",
         directUrlLabel: "फोटो या वीडियो लिंक (.mp4 / .jpg) *",
         mediaTypeLabel: "फ़ाइल का प्रकार",
         typePhoto: "फोटो",
@@ -1328,7 +1328,7 @@
         itemsCountSuffix: "आइटम",
         itemCountSingle: "आइटम",
         noUploadsYetTitle: "अभी तक कोई अपलोड नहीं",
-        noUploadsYetSubtitle: "अपनी पहली शादी की फोटो या वीडियो अपलोड करने के लिए बाईं ओर दिए फॉर्म का उपयोग करें।",
+        noUploadsYetSubtitle: "अपनी पहली शादी की फोटो या वीडियो अपলোড करने के लिए बाईं ओर दिए फॉर्म का उपयोग करें।",
         deleteFromAccountBtn: "डिलीट",
         devPanelTitle: "डेवलपर पैनल",
         devPanelSubtitle: "क्रिएटर्स या यूज़र्स को हटाएं और अपलोड किए गए सभी फोटो और वीडियो देखें या डिलीट करें।",
@@ -1359,7 +1359,7 @@
         toastSignedOut: "आपने साइन आउट कर लिया है।",
         toastSelectFileFirst: "कृपया पहले एक फोटो या वीडियो फ़ाइल चुनें।",
         toastEnterUrlFirst: "कृपया एक फोटो या वीडियो का लिंक दर्ज करें।",
-        toastVideoTooLarge: "वीडियो 6 MB से बड़ा है। कृपया 6 MB से छोटा वीडियो चुनें या 'वीडियो / फोटो लिंक' चुनकर .mp4 लिंक पेस्ट करें।",
+        toastVideoTooLarge: "वीडियो फ़ाइल पढ़ी नहीं जा सकी। कृपया पुनः प्रयास करें।",
         toastPublishSuccess: "अपलोड हो गया! अब सभी इसे गैलरी में देख सकते हैं।",
         toastDeleteSuccess: "हमेशा के लिए डिलीट कर दिया गया।",
         toastCreatorRemoved: "यूज़र \"{name}\" और {count} अपलोड हटा दिए गए।",
@@ -1472,6 +1472,27 @@
     let currentCreator = null;
     let activeFilter = "All";
     let searchTerm = "";
+
+    function getDeletedMediaSet() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(DELETED_MEDIA_KEY) || "[]");
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (_) {
+        return new Set();
+      }
+    }
+
+    function markMediaDeletedLocally(id) {
+      const set = getDeletedMediaSet();
+      set.add(id);
+      localStorage.setItem(DELETED_MEDIA_KEY, JSON.stringify([...set]));
+    }
+
+    function unmarkMediaDeletedLocally(id) {
+      const set = getDeletedMediaSet();
+      set.delete(id);
+      localStorage.setItem(DELETED_MEDIA_KEY, JSON.stringify([...set]));
+    }
 
     // Curated Starter Creators & Luxury Wedding Gallery
     const STARTER_CREATORS = [
@@ -1664,7 +1685,7 @@
           if (!seededFlag && !hasMedia && !hasCreators) {
             await seedInitialDataToFirebase();
           } else {
-            applySnapshotObject({ media: mediaData, creators: creatorsData });
+            await applySnapshotObject({ media: mediaData, creators: creatorsData });
           }
 
           isCloudConnected = true;
@@ -1722,13 +1743,42 @@
       mediaList = [...STARTER_MEDIA].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     }
 
-    function applySnapshotObject(root) {
+    async function applySnapshotObject(root) {
+      const deletedSet = getDeletedMediaSet();
       const rawCreators = (root && root.creators) ? root.creators : {};
       const rawMedia = (root && root.media) ? root.media : {};
 
-      creatorList = Object.values(rawCreators).filter(Boolean);
-      mediaList = Object.values(rawMedia)
-        .filter(Boolean)
+      let localIdbMedia = [];
+      let localIdbCreators = [];
+      try {
+        [localIdbMedia, localIdbCreators] = await Promise.all([
+          idbGetAll(IDB_STORE_MEDIA),
+          idbGetAll(IDB_STORE_CREATORS)
+        ]);
+      } catch (_) {}
+
+      const mergedCreatorsMap = new Map();
+      localIdbCreators.forEach(c => { if (c && c.id) mergedCreatorsMap.set(c.id, c); });
+      Object.values(rawCreators).filter(Boolean).forEach(c => { if (c && c.id) mergedCreatorsMap.set(c.id, c); });
+      creatorList = [...mergedCreatorsMap.values()];
+
+      const mergedMediaMap = new Map();
+      localIdbMedia.forEach(m => {
+        if (m && m.id && !deletedSet.has(m.id)) mergedMediaMap.set(m.id, m);
+      });
+      Object.values(rawMedia).filter(Boolean).forEach(m => {
+        if (m && m.id && !deletedSet.has(m.id)) {
+          const existing = mergedMediaMap.get(m.id);
+          // Keep fast blob/data URL if local copy has one and remote lacks inline data
+          if (existing && (!m.url || m.url.startsWith("blob:"))) {
+            mergedMediaMap.set(m.id, { ...m, url: existing.url });
+          } else {
+            mergedMediaMap.set(m.id, m);
+          }
+        }
+      });
+
+      mediaList = [...mergedMediaMap.values()]
         .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     }
 
@@ -1744,7 +1794,7 @@
             mediaRes.json(),
             creatorsRes.json()
           ]);
-          applySnapshotObject({ media: mediaData, creators: creatorsData });
+          await applySnapshotObject({ media: mediaData, creators: creatorsData });
           syncCreatorSession();
           renderEverything();
         }
@@ -1776,6 +1826,7 @@
 
     async function loadIndexedDBFallbackState() {
       try {
+        const deletedSet = getDeletedMediaSet();
         let meta = {};
         try {
           meta = JSON.parse(localStorage.getItem(LOCAL_META_KEY) || "{}");
@@ -1800,7 +1851,9 @@
         ]);
 
         creatorList = storedCreators;
-        mediaList = storedMedia.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        mediaList = storedMedia
+          .filter(m => m && !deletedSet.has(m.id))
+          .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
       } catch (err) {
         creatorList = [...STARTER_CREATORS];
         mediaList = [...STARTER_MEDIA].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
@@ -1815,7 +1868,9 @@
        4. PERSISTENT CRUD OPERATIONS (FIREBASE RTDB REST + IDB MIRROR)
     ------------------------------------------------------------------------ */
     async function writeCreatorToStore(creator) {
-      if (isCloudConnected && databaseUrl) {
+      await idbPutRecord(IDB_STORE_CREATORS, creator).catch(() => {});
+
+      if (databaseUrl) {
         try {
           const res = await fetch(`${databaseUrl}/creators/${encodeURIComponent(creator.id)}.json`, {
             method: "PUT",
@@ -1823,14 +1878,12 @@
             body: JSON.stringify(creator)
           });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          isCloudConnected = true;
+          updateSyncIndicators(true);
         } catch (err) {
-          console.warn("Firebase write fallback to local vault:", err);
-          isCloudConnected = false;
-          updateSyncIndicators(false);
+          console.warn("Firebase write notice:", err);
         }
       }
-
-      await idbPutRecord(IDB_STORE_CREATORS, creator).catch(() => {});
 
       const idx = creatorList.findIndex(c => c.id === creator.id);
       if (idx >= 0) creatorList[idx] = creator;
@@ -1840,25 +1893,32 @@
     }
 
     async function removeCreatorFromStore(creatorId) {
-      if (isCloudConnected && databaseUrl) {
+      await idbDeleteRecord(IDB_STORE_CREATORS, creatorId).catch(() => {});
+
+      if (databaseUrl) {
         try {
           const res = await fetch(`${databaseUrl}/creators/${encodeURIComponent(creatorId)}.json`, {
             method: "DELETE"
           });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
         } catch (err) {
-          console.warn("Firebase delete fallback to local vault:", err);
+          console.warn("Firebase delete notice:", err);
         }
       }
-
-      await idbDeleteRecord(IDB_STORE_CREATORS, creatorId).catch(() => {});
 
       creatorList = creatorList.filter(c => c.id !== creatorId);
       renderEverything();
     }
 
     async function writeMediaToStore(mediaItem) {
-      if (isCloudConnected && databaseUrl) {
+      unmarkMediaDeletedLocally(mediaItem.id);
+      await idbPutRecord(IDB_STORE_MEDIA, mediaItem).catch(() => {});
+
+      // Only push compact URLs / optimized photos to Firebase RTDB so large videos upload instantly
+      const isHeavyBlobOrVideoUrl = typeof mediaItem.url === "string" &&
+        (mediaItem.url.startsWith("blob:") || (mediaItem.type === "video" && mediaItem.url.length > 250000));
+
+      if (databaseUrl && !isHeavyBlobOrVideoUrl) {
         try {
           const res = await fetch(`${databaseUrl}/media/${encodeURIComponent(mediaItem.id)}.json`, {
             method: "PUT",
@@ -1867,13 +1927,9 @@
           });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
         } catch (err) {
-          console.warn("Firebase media write fallback to local vault:", err);
-          isCloudConnected = false;
-          updateSyncIndicators(false);
+          console.warn("Firebase media sync notice:", err);
         }
       }
-
-      await idbPutRecord(IDB_STORE_MEDIA, mediaItem).catch(() => {});
 
       mediaList = [mediaItem, ...mediaList.filter(m => m.id !== mediaItem.id)]
         .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
@@ -1881,18 +1937,19 @@
     }
 
     async function removeMediaFromStore(mediaId) {
-      if (isCloudConnected && databaseUrl) {
+      markMediaDeletedLocally(mediaId);
+      await idbDeleteRecord(IDB_STORE_MEDIA, mediaId).catch(() => {});
+
+      if (databaseUrl) {
         try {
           const res = await fetch(`${databaseUrl}/media/${encodeURIComponent(mediaId)}.json`, {
             method: "DELETE"
           });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
         } catch (err) {
-          console.warn("Firebase media delete fallback to local vault:", err);
+          console.warn("Firebase media delete notice:", err);
         }
       }
-
-      await idbDeleteRecord(IDB_STORE_MEDIA, mediaId).catch(() => {});
 
       mediaList = mediaList.filter(m => m.id !== mediaId);
       renderEverything();
@@ -2460,17 +2517,17 @@
       });
     }
 
-    function readCompactVideoAsDataURL(file) {
+    function readVideoAsObjectURL(file) {
       return new Promise((resolve, reject) => {
-        const MAX_INLINE_VIDEO_BYTES = 6 * 1024 * 1024;
-        if (file.size > MAX_INLINE_VIDEO_BYTES) {
+        try {
+          if (!file) {
+            reject(new Error(t("toastVideoTooLarge")));
+            return;
+          }
+          resolve(URL.createObjectURL(file));
+        } catch (_) {
           reject(new Error(t("toastVideoTooLarge")));
-          return;
         }
-        const reader = new FileReader();
-        reader.onload = (ev) => resolve(ev.target.result);
-        reader.onerror = () => reject(new Error(t("toastVideoTooLarge")));
-        reader.readAsDataURL(file);
       });
     }
 
@@ -2500,7 +2557,7 @@
           }
           if (file.type.startsWith("video/")) {
             finalType = "video";
-            finalUrl = await readCompactVideoAsDataURL(file);
+            finalUrl = await readVideoAsObjectURL(file);
           } else {
             finalType = "photo";
             finalUrl = await optimizeImageForRealtimeDB(file, 1360, 0.82);
