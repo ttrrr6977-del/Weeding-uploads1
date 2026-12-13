@@ -1,0 +1,2867 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EternalVows — Haute Couture Live Wedding Archive</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Noto Sans Bengali"', '"Noto Sans Devanagari"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Bengali"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            silk: {
+              50: '#FAF7F2',
+              100: '#F4EFE6',
+              200: '#EAE0D0',
+              300: '#DCCBB2',
+            },
+            espresso: {
+              700: '#3D322C',
+              800: '#271F1B',
+              900: '#1A1512',
+            },
+            gold: {
+              300: '#E6CD94',
+              400: '#D4AF37',
+              500: '#B8924A',
+              600: '#8C6A30',
+              700: '#6E5121',
+            },
+            taupe: {
+              400: '#9A8F88',
+              500: '#6E655F',
+              600: '#524A45',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1A1512;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', 'Noto Sans Devanagari', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(212, 175, 55, 0.06) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(184, 146, 74, 0.07) 0%, transparent 45%);
+    }
+
+    /* Luxury Hairline Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4EFE6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBB792;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8C6A30;
+    }
+
+    /* Editorial Masonry Grid */
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 1.75rem;
+    }
+    @media (min-width: 640px) {
+      .masonry-grid {
+        column-count: 2;
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-grid {
+        column-count: 3;
+      }
+    }
+    @media (min-width: 1280px) {
+      .masonry-grid {
+        column-count: 4;
+      }
+    }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.75rem;
+    }
+
+    /* Couture Card Styling */
+    .couture-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(184, 146, 74, 0.24);
+      box-shadow: 0 14px 34px -18px rgba(26, 21, 18, 0.14);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease;
+    }
+
+    .couture-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(184, 146, 74, 0.65);
+      box-shadow: 0 24px 44px -18px rgba(140, 106, 48, 0.22);
+    }
+
+    /* Gold Foil Shimmer Accent */
+    .gold-gradient-btn {
+      background: linear-gradient(135deg, #9F7B38 0%, #C59F54 50%, #8C6A30 100%);
+      transition: all 0.28s ease;
+    }
+    .gold-gradient-btn:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 10px 26px -8px rgba(140, 106, 48, 0.48);
+    }
+
+    @keyframes modalReveal {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-modal {
+      animation: modalReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Hide scrollbar for horizontal filter strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-0 selection:bg-gold-300/40 selection:text-espresso-900">
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="fixed bottom-24 md:bottom-7 right-4 sm:right-7 z-[120] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-2 sm:px-0"></div>
+
+  <!-- =====================================================================
+       LUXURY EDITORIAL NAVIGATION HEADER
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-silk-50/92 backdrop-blur-xl border-b border-gold-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
+
+        <!-- Brand & Live Sync Indicator -->
+        <div class="flex items-center justify-between gap-3">
+          <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-3 group">
+            <!-- Bespoke E & V Monogram Crest -->
+            <div class="w-11 h-11 rounded-full bg-espresso-900 border border-gold-400/60 text-gold-300 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0">
+              <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="20" cy="20" r="17.5" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="0.8" />
+                <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#E6CD94" font-family="Cormorant Garamond, Georgia, serif" font-size="14" font-style="italic" font-weight="600" letter-spacing="0.5">E&amp;V</text>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-serif text-2xl sm:text-[28px] font-semibold tracking-tight text-espresso-900 leading-none">
+                  Eternal<span class="text-gold-600 italic font-normal">Vows</span>
+                </span>
+                <span id="live-stream-pill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-[0.16em] font-semibold bg-silk-100 text-gold-700 border border-gold-500/25">
+                  <span id="live-stream-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span id="live-stream-label" data-i18n="liveStatus">Live Gallery</span>
+                </span>
+              </div>
+              <span data-i18n="brandTagline" class="text-[10px] uppercase tracking-[0.22em] text-taupe-500 font-medium block mt-1">
+                Wedding Photo &amp; Video Gallery
+              </span>
+            </div>
+          </a>
+
+          <!-- Mobile Language Switcher & Creator Studio Trigger -->
+          <div class="flex md:hidden items-center gap-1.5">
+            <div class="relative" id="mobile-lang-wrapper">
+              <button type="button" onclick="toggleLanguageDropdown('mobile')" aria-label="Change language" class="px-2.5 py-2 rounded-full bg-white border border-gold-500/30 text-espresso-900 text-xs font-semibold inline-flex items-center gap-1.5 shadow-2xs">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-gold-600 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5" />
+                  <path d="M2.5 12h19" />
+                  <path d="M12 2.5a14.5 14.5 0 0 1 0 19" />
+                  <path d="M12 2.5a14.5 14.5 0 0 0 0 19" />
+                </svg>
+                <span id="active-lang-label-mobile">EN</span>
+              </button>
+              <div id="lang-menu-mobile" class="hidden absolute right-0 mt-2 w-48 bg-white border border-gold-500/30 rounded-2xl shadow-xl py-1.5 z-50 animate-modal">
+                <button type="button" onclick="setLanguage('en')" class="lang-option w-full text-left px-3.5 py-2 text-xs font-semibold hover:bg-silk-100 flex items-center justify-between" data-lang="en">
+                  <span>English</span><span class="text-[10px] text-taupe-400">EN</span>
+                </button>
+                <button type="button" onclick="setLanguage('bn')" class="lang-option w-full text-left px-3.5 py-2 text-xs font-semibold hover:bg-silk-100 flex items-center justify-between" data-lang="bn">
+                  <span>বাংলা (Bengali)</span><span class="text-[10px] text-taupe-400">BN</span>
+                </button>
+                <button type="button" onclick="setLanguage('as')" class="lang-option w-full text-left px-3.5 py-2 text-xs font-semibold hover:bg-silk-100 flex items-center justify-between" data-lang="as">
+                  <span>অসমীয়া (Assamese)</span><span class="text-[10px] text-taupe-400">AS</span>
+                </button>
+                <button type="button" onclick="setLanguage('hi')" class="lang-option w-full text-left px-3.5 py-2 text-xs font-semibold hover:bg-silk-100 flex items-center justify-between" data-lang="hi">
+                  <span>हिन्दी (Hindi)</span><span class="text-[10px] text-taupe-400">HI</span>
+                </button>
+              </div>
+            </div>
+            <div id="mobile-header-actions" class="flex items-center gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Global Search Bar (Instant Title Search + Hidden /dev Command) -->
+        <div class="flex-1 max-w-lg mx-auto w-full relative">
+          <form id="global-search-form" onsubmit="handleSearchFormSubmit(event)" class="relative flex items-center">
+            <i data-lucide="search" class="w-4 h-4 text-gold-600 absolute left-4 pointer-events-none"></i>
+            <input
+              type="text"
+              id="global-search-input"
+              data-i18n-placeholder="searchPlaceholder"
+              placeholder="Search videos and photos by title..."
+              autocomplete="off"
+              class="w-full bg-white/95 border border-gold-500/30 focus:border-gold-600 rounded-full py-2.5 pl-11 pr-10 text-sm text-espresso-900 placeholder-taupe-400 shadow-xs focus:outline-none focus:ring-2 focus:ring-gold-500/15 transition-all"
+            />
+            <button
+              type="button"
+              id="clear-search-btn"
+              onclick="clearSearchInput()"
+              title="Clear search"
+              class="hidden absolute right-3 text-taupe-400 hover:text-espresso-900 p-1 rounded-full transition-colors"
+            >
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- Desktop Language Selector & Creator Actions -->
+        <div class="hidden md:flex items-center gap-2.5 shrink-0">
+          <!-- Language Dropdown -->
+          <div class="relative" id="desktop-lang-wrapper">
+            <button type="button" onclick="toggleLanguageDropdown('desktop')" class="px-3.5 py-2.5 rounded-full bg-white hover:bg-silk-100 text-espresso-900 border border-gold-500/30 font-semibold text-xs sm:text-sm transition-all inline-flex items-center gap-2 shadow-2xs">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 text-gold-600 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5" />
+                <path d="M2.5 12h19" />
+                <path d="M12 2.5a14.5 14.5 0 0 1 0 19" />
+                <path d="M12 2.5a14.5 14.5 0 0 0 0 19" />
+              </svg>
+              <span id="active-lang-label-desktop">English</span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-taupe-500"></i>
+            </button>
+            <div id="lang-menu-desktop" class="hidden absolute right-0 mt-2 w-48 bg-white border border-gold-500/30 rounded-2xl shadow-xl py-1.5 z-50 animate-modal">
+              <button type="button" onclick="setLanguage('en')" class="lang-option w-full text-left px-4 py-2.5 text-xs sm:text-sm font-medium hover:bg-silk-100 flex items-center justify-between transition-colors" data-lang="en">
+                <span>English</span><span class="text-[11px] text-taupe-400">EN</span>
+              </button>
+              <button type="button" onclick="setLanguage('bn')" class="lang-option w-full text-left px-4 py-2.5 text-xs sm:text-sm font-medium hover:bg-silk-100 flex items-center justify-between transition-colors" data-lang="bn">
+                <span>বাংলা (Bengali)</span><span class="text-[11px] text-taupe-400">BN</span>
+              </button>
+              <button type="button" onclick="setLanguage('as')" class="lang-option w-full text-left px-4 py-2.5 text-xs sm:text-sm font-medium hover:bg-silk-100 flex items-center justify-between transition-colors" data-lang="as">
+                <span>অসমীয়া (Assamese)</span><span class="text-[11px] text-taupe-400">AS</span>
+              </button>
+              <button type="button" onclick="setLanguage('hi')" class="lang-option w-full text-left px-4 py-2.5 text-xs sm:text-sm font-medium hover:bg-silk-100 flex items-center justify-between transition-colors" data-lang="hi">
+                <span>हिन्दी (Hindi)</span><span class="text-[11px] text-taupe-400">HI</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="desktop-header-actions" class="flex items-center gap-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       HAUTE COUTURE EDITORIAL MASTHEAD HERO
+  ====================================================================== -->
+  <section class="relative overflow-hidden border-b border-gold-500/20 bg-gradient-to-b from-silk-100/80 via-silk-50 to-silk-50">
+    <!-- Subtle Decorative Gold Hairline Ring -->
+    <div class="pointer-events-none absolute -top-28 -right-28 w-96 h-96 rounded-full border border-gold-500/15"></div>
+    <div class="pointer-events-none absolute -top-20 -right-20 w-80 h-80 rounded-full border border-gold-500/10"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-7">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-gold-500/30 text-gold-700 text-[11px] uppercase tracking-[0.18em] font-semibold shadow-2xs mb-4">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-500"></i>
+            <span data-i18n="heroBadge">Instant Wedding Updates</span>
+          </div>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-medium text-espresso-900 leading-[1.12] tracking-tight">
+            <span data-i18n="heroTitleMain">Wedding Photo &amp; Video Gallery,</span> <span data-i18n="heroTitleAccent" class="italic text-gold-600 font-normal">Shared Live.</span>
+          </h1>
+          <p data-i18n="heroSubtitle" class="text-taupe-600 text-sm sm:text-base mt-3.5 leading-relaxed font-normal max-w-xl">
+            Watch wedding photos and videos the moment they are uploaded. Every upload stays saved permanently until the creator deletes it from their account.
+          </p>
+        </div>
+
+        <!-- Editorial Telemetry Counter Bar -->
+        <div class="bg-white/95 backdrop-blur-md border border-gold-500/25 rounded-2xl px-5 py-4 sm:px-7 sm:py-5 shadow-sm flex flex-wrap items-center gap-5 sm:gap-7">
+          <div>
+            <div data-i18n="statTotal" class="text-[10px] uppercase tracking-[0.2em] text-taupe-400 font-semibold">Total</div>
+            <div id="stat-total-count" class="font-serif text-3xl font-semibold text-espresso-900 mt-0.5">0</div>
+          </div>
+          <div class="h-10 w-px bg-gold-500/20"></div>
+          <div>
+            <div data-i18n="statPhotos" class="text-[10px] uppercase tracking-[0.2em] text-taupe-400 font-semibold">Photos</div>
+            <div id="stat-photos-count" class="font-serif text-3xl font-semibold text-gold-600 mt-0.5">0</div>
+          </div>
+          <div class="h-10 w-px bg-gold-500/20"></div>
+          <div>
+            <div data-i18n="statVideos" class="text-[10px] uppercase tracking-[0.2em] text-taupe-400 font-semibold">Videos</div>
+            <div id="stat-videos-count" class="font-serif text-3xl font-semibold text-espresso-800 mt-0.5">0</div>
+          </div>
+          <div class="h-10 w-px bg-gold-500/20"></div>
+          <div>
+            <div data-i18n="statCreators" class="text-[10px] uppercase tracking-[0.2em] text-taupe-400 font-semibold">Creators</div>
+            <div id="stat-creators-count" class="font-serif text-3xl font-semibold text-emerald-800 mt-0.5">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Curated Category & Format Filter Pills -->
+      <div class="mt-8 pt-5 border-t border-gold-500/15 flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="setActiveFilter('All')" data-pill="All" data-i18n="filterAll" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold bg-espresso-900 text-silk-50 shadow-xs transition-all shrink-0">
+          All
+        </button>
+        <button onclick="setActiveFilter('Photos')" data-pill="Photos" data-i18n="filterPhotos" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium bg-white text-espresso-800 hover:bg-silk-100 border border-gold-500/25 transition-all shrink-0">
+          Photos
+        </button>
+        <button onclick="setActiveFilter('Videos')" data-pill="Videos" data-i18n="filterVideos" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium bg-white text-espresso-800 hover:bg-silk-100 border border-gold-500/25 transition-all shrink-0">
+          Videos
+        </button>
+        <span class="h-5 w-px bg-gold-500/25 mx-1 shrink-0"></span>
+        <button onclick="setActiveFilter('Ceremony')" data-pill="Ceremony" data-i18n="filterCeremony" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium bg-white text-espresso-800 hover:bg-silk-100 border border-gold-500/25 transition-all shrink-0">
+          Ceremony
+        </button>
+        <button onclick="setActiveFilter('Reception')" data-pill="Reception" data-i18n="filterReception" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium bg-white text-espresso-800 hover:bg-silk-100 border border-gold-500/25 transition-all shrink-0">
+          Reception
+        </button>
+        <button onclick="setActiveFilter('Sangeet')" data-pill="Sangeet" data-i18n="filterSangeet" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium bg-white text-espresso-800 hover:bg-silk-100 border border-gold-500/25 transition-all shrink-0">
+          Sangeet
+        </button>
+        <button onclick="setActiveFilter('Haldi')" data-pill="Haldi" data-i18n="filterHaldi" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium bg-white text-espresso-800 hover:bg-silk-100 border border-gold-500/25 transition-all shrink-0">
+          Haldi
+        </button>
+        <button onclick="setActiveFilter('Pre-Wedding')" data-pill="Pre-Wedding" data-i18n="filterPreWedding" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium bg-white text-espresso-800 hover:bg-silk-100 border border-gold-500/25 transition-all shrink-0">
+          Pre-Wedding
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MAIN LIVE WEDDING GALLERY FEED
+  ====================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-9">
+    <!-- Active Search Feedback Banner -->
+    <div id="search-results-banner" class="hidden mb-7 bg-white border border-gold-500/35 rounded-2xl px-5 py-3.5 flex items-center justify-between shadow-2xs">
+      <p class="text-xs sm:text-sm text-taupe-600">
+        <span data-i18n="searchShowingFor">Showing results for</span> <span id="search-term-label" class="font-semibold text-gold-700"></span>
+        (<span id="search-match-count" class="font-semibold text-espresso-900">0</span> <span data-i18n="searchFound">found</span>)
+      </p>
+      <button onclick="clearSearchInput()" data-i18n="resetSearch" class="text-xs font-semibold text-gold-700 hover:text-espresso-900 underline underline-offset-4">
+        Reset Search
+      </button>
+    </div>
+
+    <!-- Shimmer Skeletons During Initial Sync -->
+    <div id="gallery-loader" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7">
+      <div class="bg-white border border-gold-500/20 rounded-3xl h-80 animate-pulse"></div>
+      <div class="bg-white border border-gold-500/20 rounded-3xl h-80 animate-pulse hidden sm:block"></div>
+      <div class="bg-white border border-gold-500/20 rounded-3xl h-80 animate-pulse hidden lg:block"></div>
+      <div class="bg-white border border-gold-500/20 rounded-3xl h-80 animate-pulse hidden xl:block"></div>
+    </div>
+
+    <!-- Masonry Gallery Grid -->
+    <div id="wedding-gallery-grid" class="masonry-grid hidden"></div>
+
+    <!-- Empty Filter / Search State -->
+    <div id="gallery-empty-state" class="hidden max-w-md mx-auto text-center bg-white border border-gold-500/30 rounded-3xl p-9 my-10 shadow-sm">
+      <div class="w-14 h-14 rounded-full bg-silk-100 border border-gold-500/30 text-gold-600 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="camera" class="w-6 h-6"></i>
+      </div>
+      <h3 data-i18n="emptyTitle" class="font-serif text-2xl font-semibold text-espresso-900">No Photos or Videos Found</h3>
+      <p data-i18n="emptySubtitle" class="text-taupe-500 text-sm mt-2 mb-6 leading-relaxed">
+        No photos or videos match your search. Clear the filter or open My Studio to upload new memories.
+      </p>
+      <button onclick="openCreatorStudioFlow()" class="px-6 py-3 rounded-full gold-gradient-btn text-white font-semibold text-xs sm:text-sm tracking-wide inline-flex items-center gap-2">
+        <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+        <span data-i18n="emptyBtn">Upload Photos &amp; Videos</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Luxury Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-silk-50/95 backdrop-blur-xl border-t border-gold-500/25 px-3 py-2 flex items-center justify-around">
+    <button onclick="resetAllFilters(); window.scrollTo({top: 0, behavior: 'smooth'});" class="flex flex-col items-center gap-1 text-gold-700 text-[11px] font-semibold px-3 py-1">
+      <i data-lucide="layout-grid" class="w-5 h-5"></i>
+      <span data-i18n="navGallery">Gallery</span>
+    </button>
+    <button onclick="document.getElementById('global-search-input').focus(); window.scrollTo({top: 0, behavior: 'smooth'});" class="flex flex-col items-center gap-1 text-taupe-600 text-[11px] font-medium px-3 py-1">
+      <i data-lucide="search" class="w-5 h-5"></i>
+      <span data-i18n="navSearch">Search</span>
+    </button>
+    <button onclick="setActiveFilter('Videos'); window.scrollTo({top: 0, behavior: 'smooth'});" class="flex flex-col items-center gap-1 text-taupe-600 text-[11px] font-medium px-3 py-1">
+      <i data-lucide="film" class="w-5 h-5"></i>
+      <span data-i18n="navVideos">Videos</span>
+    </button>
+    <button onclick="openCreatorStudioFlow()" class="flex flex-col items-center gap-1 text-taupe-600 text-[11px] font-medium px-3 py-1">
+      <i data-lucide="plus-circle" class="w-5 h-5"></i>
+      <span data-i18n="navMyStudio">My Studio</span>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       LUXURY EDITORIAL FOOTER
+  ====================================================================== -->
+  <footer class="border-t border-gold-500/20 bg-espresso-900 text-silk-100 py-8 mt-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2.5">
+        <span class="font-serif text-xl font-semibold text-silk-50">
+          Eternal<span class="italic text-gold-400 font-normal">Vows</span>
+        </span>
+        <span class="text-gold-500/50">•</span>
+        <span data-i18n="brandTagline" class="text-taupe-400">Wedding Photo &amp; Video Gallery</span>
+      </div>
+      <div class="text-gold-300/90 font-medium tracking-wide text-center sm:text-right">
+        Created by Biraj Biswas | Made in Assam, India❤
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: FULL-SCREEN GOLD-FRAMED LIGHTBOX THEATER
+  ====================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-espresso-900/94 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-silk-50 border border-gold-500/40 rounded-3xl max-w-5xl w-full overflow-hidden shadow-2xl animate-modal flex flex-col max-h-[92vh]">
+      <!-- Top Bar -->
+      <div class="px-5 sm:px-6 py-4 bg-white border-b border-gold-500/20 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="lb-event-badge" class="px-3 py-1 rounded-full text-[11px] uppercase tracking-wider font-semibold bg-silk-100 text-gold-700 border border-gold-500/30 shrink-0">
+            Ceremony
+          </span>
+          <h3 id="lb-title" class="font-serif text-2xl sm:text-3xl font-semibold text-espresso-900 truncate">
+            Memory Title
+          </h3>
+        </div>
+        <button onclick="closeLightbox()" data-i18n-title="closeBtn" title="Close" class="w-10 h-10 rounded-full bg-silk-100 hover:bg-gold-500/20 text-espresso-900 flex items-center justify-center transition-colors shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Cinema / Portrait Viewport -->
+      <div id="lb-media-stage" class="flex-1 bg-espresso-900 flex items-center justify-center overflow-hidden min-h-[260px] sm:min-h-[450px]"></div>
+
+      <!-- Caption & Creator Attribution Footer -->
+      <div class="px-5 sm:px-6 py-4 bg-white border-t border-gold-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div id="lb-creator-initial" class="w-10 h-10 rounded-full bg-espresso-900 border border-gold-400/50 text-gold-300 font-serif font-semibold flex items-center justify-center text-base shrink-0">
+            C
+          </div>
+          <div>
+            <div class="text-sm font-semibold text-espresso-900 flex flex-wrap items-center gap-2">
+              <span id="lb-creator-name">Creator Name</span>
+              <span id="lb-creator-role" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-silk-100 text-gold-700 border border-gold-500/25">Photographer</span>
+            </div>
+            <div id="lb-story-note" class="text-xs text-taupe-600 mt-0.5 hidden"></div>
+            <div id="lb-date-text" class="text-[11px] text-taupe-400 mt-0.5">Uploaded just now</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button id="lb-download-btn" type="button" class="px-5 py-2.5 rounded-full bg-espresso-900 hover:bg-gold-600 text-silk-50 text-xs font-semibold tracking-wide transition-colors inline-flex items-center gap-2">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span data-i18n="downloadBtn">Download</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: CREATOR STUDIO AUTHENTICATION (SIGN IN / REGISTER)
+  ====================================================================== -->
+  <div id="creator-auth-modal" class="fixed inset-0 z-50 hidden bg-espresso-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border border-gold-500/35 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl animate-modal my-auto relative">
+      <button onclick="closeCreatorAuthModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-silk-100 hover:bg-silk-200 text-taupe-600 flex items-center justify-center transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-full bg-espresso-900 border border-gold-400/60 text-gold-300 flex items-center justify-center mx-auto mb-3 shadow">
+          <i data-lucide="camera" class="w-5 h-5"></i>
+        </div>
+        <h2 data-i18n="authModalTitle" class="font-serif text-3xl font-semibold text-espresso-900">Creator Account</h2>
+        <p data-i18n="authModalSubtitle" class="text-xs sm:text-sm text-taupe-500 mt-1">Sign in or create an account to upload wedding photos and videos</p>
+      </div>
+
+      <!-- Mode Tabs -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 bg-silk-100 rounded-full border border-gold-500/20 mb-6">
+        <button type="button" id="auth-tab-login" onclick="switchCreatorAuthTab('login')" data-i18n="signInBtn" class="py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso-900 shadow-2xs transition-all">
+          Sign In
+        </button>
+        <button type="button" id="auth-tab-register" onclick="switchCreatorAuthTab('register')" data-i18n="createAccountBtn" class="py-2 rounded-full text-xs sm:text-sm font-semibold text-taupe-500 hover:text-espresso-900 transition-all">
+          Create Account
+        </button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="creator-login-form" onsubmit="handleCreatorLogin(event)" class="space-y-4">
+        <div>
+          <label data-i18n="loginIdentifierLabel" class="block text-xs font-semibold text-espresso-800 mb-1.5">Email or Phone Number</label>
+          <input type="text" id="login-identifier" required data-i18n-placeholder="loginIdentifierPlaceholder" placeholder="Enter your email or phone number" class="w-full bg-silk-50 border border-gold-500/30 focus:border-gold-600 rounded-xl py-2.5 px-4 text-sm text-espresso-900 focus:outline-none" />
+        </div>
+        <div>
+          <label data-i18n="passwordLabel" class="block text-xs font-semibold text-espresso-800 mb-1.5">Password</label>
+          <input type="password" id="login-password" required data-i18n-placeholder="passwordPlaceholder" placeholder="Enter password" class="w-full bg-silk-50 border border-gold-500/30 focus:border-gold-600 rounded-xl py-2.5 px-4 text-sm text-espresso-900 focus:outline-none" />
+        </div>
+        <button type="submit" data-i18n="signInSubmitBtn" class="w-full py-3 rounded-full gold-gradient-btn text-white font-semibold text-sm tracking-wide shadow-md">
+          Sign In to My Studio
+        </button>
+        <div class="text-center pt-1">
+          <button type="button" onclick="fillDemoCreatorCredentials()" data-i18n="autofillDemoBtn" class="text-xs font-medium text-gold-700 hover:underline">
+            Fill Demo Account Details
+          </button>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="creator-register-form" onsubmit="handleCreatorRegister(event)" class="hidden space-y-3.5">
+        <div>
+          <label data-i18n="fullNameLabel" class="block text-xs font-semibold text-espresso-800 mb-1">Full Name *</label>
+          <input type="text" id="reg-name" required data-i18n-placeholder="fullNamePlaceholder" placeholder="Enter your full name" class="w-full bg-silk-50 border border-gold-500/30 focus:border-gold-600 rounded-xl py-2.5 px-4 text-sm text-espresso-900 focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label data-i18n="phoneLabel" class="block text-xs font-semibold text-espresso-800 mb-1">Phone Number *</label>
+            <input type="tel" id="reg-phone" required data-i18n-placeholder="phonePlaceholder" placeholder="+91 98765 43210" class="w-full bg-silk-50 border border-gold-500/30 focus:border-gold-600 rounded-xl py-2.5 px-4 text-sm text-espresso-900 focus:outline-none" />
+          </div>
+          <div>
+            <label data-i18n="roleLabel" class="block text-xs font-semibold text-espresso-800 mb-1">Your Role *</label>
+            <select id="reg-role" class="w-full bg-silk-50 border border-gold-500/30 focus:border-gold-600 rounded-xl py-2.5 px-3 text-sm text-espresso-900 focus:outline-none">
+              <option value="Photographer" data-i18n="rolePhotographer">Photographer</option>
+              <option value="Videographer" data-i18n="roleVideographer">Videographer</option>
+              <option value="Bride / Groom" data-i18n="roleBrideGroom">Bride / Groom</option>
+              <option value="Family Member" data-i18n="roleFamily">Family Member</option>
+              <option value="Wedding Planner" data-i18n="rolePlanner">Wedding Planner</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label data-i18n="emailLabel" class="block text-xs font-semibold text-espresso-800 mb-1">Email Address *</label>
+          <input type="email" id="reg-email" required data-i18n-placeholder="emailPlaceholder" placeholder="you@example.com" class="w-full bg-silk-50 border border-gold-500/30 focus:border-gold-600 rounded-xl py-2.5 px-4 text-sm text-espresso-900 focus:outline-none" />
+        </div>
+        <div>
+          <label data-i18n="createPasswordLabel" class="block text-xs font-semibold text-espresso-800 mb-1">Create Password *</label>
+          <input type="password" id="reg-password" required minlength="4" data-i18n-placeholder="createPasswordPlaceholder" placeholder="At least 4 characters" class="w-full bg-silk-50 border border-gold-500/30 focus:border-gold-600 rounded-xl py-2.5 px-4 text-sm text-espresso-900 focus:outline-none" />
+        </div>
+        <button type="submit" data-i18n="registerSubmitBtn" class="w-full py-3 rounded-full gold-gradient-btn text-white font-semibold text-sm tracking-wide shadow-md">
+          Create Account &amp; Continue
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: CREATOR PERSONAL STUDIO DASHBOARD (UPLOAD & DELETE OWN MEDIA)
+  ====================================================================== -->
+  <div id="my-studio-modal" class="fixed inset-0 z-50 hidden bg-espresso-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white border border-gold-500/35 rounded-3xl max-w-5xl w-full shadow-2xl animate-modal flex flex-col max-h-[92vh] overflow-hidden">
+      <!-- Studio Header -->
+      <div class="px-5 sm:px-7 py-4 bg-silk-50 border-b border-gold-500/20 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div id="studio-user-initial" class="w-11 h-11 rounded-full bg-espresso-900 border border-gold-400/60 text-gold-300 font-serif font-semibold text-xl flex items-center justify-center">
+            A
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="studio-user-name" class="font-serif text-2xl font-semibold text-espresso-900">My Studio</h2>
+              <span id="studio-user-role" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white text-gold-700 border border-gold-500/30">
+                Photographer
+              </span>
+            </div>
+            <p id="studio-user-meta" class="text-xs text-taupe-500">+91 00000 00000 • email@example.com</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button onclick="handleCreatorLogout()" class="px-4 py-2 rounded-full bg-white hover:bg-red-50 text-red-700 border border-red-200 text-xs font-semibold transition-colors inline-flex items-center gap-1.5">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span data-i18n="signOutBtn">Sign Out</span>
+          </button>
+          <button onclick="closeMyStudioModal()" class="w-9 h-9 rounded-full bg-silk-200 hover:bg-gold-500/25 text-espresso-900 flex items-center justify-center transition-colors">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Studio Body -->
+      <div class="flex-1 overflow-y-auto p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 bg-silk-50/50">
+        <!-- Left Column: Publish Form -->
+        <div class="lg:col-span-5 bg-white border border-gold-500/25 rounded-2xl p-5 sm:p-6 h-fit shadow-xs">
+          <h3 class="font-serif text-2xl font-semibold text-espresso-900 flex items-center gap-2">
+            <i data-lucide="upload-cloud" class="w-5 h-5 text-gold-600"></i>
+            <span data-i18n="uploadFormTitle">Upload New Photo or Video</span>
+          </h3>
+          <p data-i18n="uploadFormSubtitle" class="text-xs text-taupe-500 mt-1 mb-5 leading-relaxed">
+            Your photo or video appears on the gallery right away and stays saved until you delete it.
+          </p>
+
+          <form id="studio-upload-form" onsubmit="handlePublishMemory(event)" class="space-y-4">
+            <div>
+              <label data-i18n="titleLabel" class="block text-xs font-semibold text-espresso-800 mb-1">Photo or Video Title *</label>
+              <input type="text" id="mem-title" required data-i18n-placeholder="titlePlaceholder" placeholder="e.g. Wedding Ceremony Highlights" class="w-full bg-silk-50 border border-gold-500/30 focus:border-gold-600 rounded-xl py-2.5 px-3.5 text-sm text-espresso-900 focus:outline-none" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label data-i18n="categoryLabel" class="block text-xs font-semibold text-espresso-800 mb-1">Event Category</label>
+                <select id="mem-event" class="w-full bg-silk-50 border border-gold-500/30 focus:border-gold-600 rounded-xl py-2.5 px-3 text-sm text-espresso-900 focus:outline-none">
+                  <option value="Ceremony" data-i18n="filterCeremony">Ceremony</option>
+                  <option value="Reception" data-i18n="filterReception">Reception</option>
+                  <option value="Sangeet" data-i18n="filterSangeet">Sangeet</option>
+                  <option value="Haldi" data-i18n="filterHaldi">Haldi</option>
+                  <option value="Pre-Wedding" data-i18n="filterPreWedding">Pre-Wedding</option>
+                </select>
+              </div>
+              <div>
+                <label data-i18n="uploadMethodLabel" class="block text-xs font-semibold text-espresso-800 mb-1">Upload From</label>
+                <select id="mem-source-mode" onchange="toggleUploadSourceMode()" class="w-full bg-silk-50 border border-gold-500/30 focus:border-gold-600 rounded-xl py-2.5 px-3 text-sm text-espresso-900 focus:outline-none">
+                  <option value="file" data-i18n="methodDeviceFile">Phone / Computer File</option>
+                  <option value="url" data-i18n="methodDirectLink">Video / Photo Link</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Device File Picker -->
+            <div id="upload-file-section">
+              <label data-i18n="chooseFileLabel" class="block text-xs font-semibold text-espresso-800 mb-1">Choose Photo or Video *</label>
+              <label id="file-dropzone" for="mem-file-input" class="flex flex-col items-center justify-center w-full min-h-[124px] border-2 border-dashed border-gold-500/35 hover:border-gold-600 rounded-2xl cursor-pointer bg-silk-50 hover:bg-silk-100/70 transition-all p-4 text-center">
+                <i data-lucide="image-plus" class="w-6 h-6 text-gold-600 mb-1.5"></i>
+                <span id="chosen-file-name" data-i18n="dropzonePrompt" class="text-xs font-semibold text-espresso-900">
+                  Tap here to choose a Photo or Video
+                </span>
+                <span data-i18n="dropzoneHint" class="text-[11px] text-taupe-400 mt-1">
+                  JPG, PNG photos • MP4 videos up to 6 MB
+                </span>
+                <input type="file" id="mem-file-input" accept="image/*,video/*" onchange="handleFileSelection(event)" class="hidden" />
+              </label>
+            </div>
+
+            <!-- Direct URL Input -->
+            <div id="upload-url-section" class="hidden space-y-3">
+              <div>
+                <label data-i18n="directUrlLabel" class="block text-xs font-semibold text-espresso-800 mb-1">Photo or Video Link (.mp4 / .jpg) *</label>
+                <input type="url" id="mem-url-input" placeholder="https://example.com/wedding-video.mp4" class="w-full bg-silk-50 border border-gold-500/30 focus:border-gold-600 rounded-xl py-2.5 px-3.5 text-sm text-espresso-900 focus:outline-none" />
+              </div>
+              <div>
+                <label data-i18n="mediaTypeLabel" class="block text-xs font-semibold text-espresso-800 mb-1">Media Type</label>
+                <select id="mem-url-media-type" class="w-full bg-silk-50 border border-gold-500/30 focus:border-gold-600 rounded-xl py-2.5 px-3 text-sm text-espresso-900 focus:outline-none">
+                  <option value="photo" data-i18n="typePhoto">Photo</option>
+                  <option value="video" data-i18n="typeVideo">Video</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label data-i18n="shortNoteLabel" class="block text-xs font-semibold text-espresso-800 mb-1">Short Description (Optional)</label>
+              <input type="text" id="mem-story" maxlength="140" data-i18n-placeholder="shortNotePlaceholder" placeholder="Write a short note about this photo or video..." class="w-full bg-silk-50 border border-gold-500/30 focus:border-gold-600 rounded-xl py-2 px-3.5 text-xs text-espresso-900 focus:outline-none" />
+            </div>
+
+            <!-- Live Preview Box -->
+            <div id="upload-live-preview" class="hidden rounded-2xl overflow-hidden border border-gold-500/30 bg-espresso-900 max-h-44 flex items-center justify-center"></div>
+
+            <button type="submit" id="publish-memory-btn" class="w-full py-3 rounded-full gold-gradient-btn text-white font-semibold text-sm tracking-wide flex items-center justify-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span data-i18n="publishNowBtn">Publish Now</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Column: Personal Creator Portfolio -->
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 data-i18n="myUploadsTitle" class="font-serif text-2xl font-semibold text-espresso-900">My Uploaded Photos &amp; Videos</h3>
+              <p data-i18n="myUploadsSubtitle" class="text-xs text-taupe-500">Saved permanently until you delete them from your account.</p>
+            </div>
+            <span id="studio-personal-count" class="px-3.5 py-1 rounded-full bg-white border border-gold-500/30 text-gold-700 text-xs font-semibold">
+              0 Items
+            </span>
+          </div>
+
+          <div id="studio-personal-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: HIDDEN DEVELOPER CONTROL PANEL (UNLOCKED BY TYPING /dev)
+  ====================================================================== -->
+  <div id="dev-panel-modal" class="fixed inset-0 z-50 hidden bg-espresso-900/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white border border-gold-500/40 rounded-3xl max-w-6xl w-full shadow-2xl animate-modal flex flex-col max-h-[92vh] overflow-hidden">
+      <!-- Dev Header -->
+      <div class="px-5 sm:px-7 py-4 bg-espresso-900 text-silk-50 flex flex-wrap items-center justify-between gap-4 border-b border-gold-500/30">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-full bg-gold-600/25 border border-gold-400/50 text-gold-300 flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 data-i18n="devPanelTitle" class="font-serif text-2xl font-semibold text-silk-50">Developer Panel</h2>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-gold-500/20 text-gold-300 border border-gold-400/40">
+                /dev ADMIN
+              </span>
+            </div>
+            <p data-i18n="devPanelSubtitle" class="text-xs text-taupe-400">Remove creators or users and view or delete any uploaded photos and videos.</p>
+          </div>
+        </div>
+
+        <button onclick="closeDevPanel()" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-silk-50 text-xs font-semibold transition-colors inline-flex items-center gap-1.5">
+          <i data-lucide="x" class="w-4 h-4"></i>
+          <span data-i18n="closeBtn">Close</span>
+        </button>
+      </div>
+
+      <!-- Telemetry Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 px-5 sm:px-7 py-4 bg-white border-b border-gold-500/20">
+        <div class="bg-silk-50 border border-gold-500/20 rounded-2xl p-3.5">
+          <div data-i18n="devStatCreators" class="text-[10px] uppercase tracking-widest text-taupe-500 font-semibold">Registered Creators</div>
+          <div id="dev-metric-creators" class="font-serif text-2xl font-semibold text-espresso-900 mt-0.5">0</div>
+        </div>
+        <div class="bg-silk-50 border border-gold-500/20 rounded-2xl p-3.5">
+          <div data-i18n="devStatPhotos" class="text-[10px] uppercase tracking-widest text-taupe-500 font-semibold">Total Photos</div>
+          <div id="dev-metric-photos" class="font-serif text-2xl font-semibold text-gold-600 mt-0.5">0</div>
+        </div>
+        <div class="bg-silk-50 border border-gold-500/20 rounded-2xl p-3.5">
+          <div data-i18n="devStatVideos" class="text-[10px] uppercase tracking-widest text-taupe-500 font-semibold">Total Videos</div>
+          <div id="dev-metric-videos" class="font-serif text-2xl font-semibold text-espresso-800 mt-0.5">0</div>
+        </div>
+        <div class="bg-silk-50 border border-gold-500/20 rounded-2xl p-3.5">
+          <div data-i18n="devStatTotalMedia" class="text-[10px] uppercase tracking-widest text-taupe-500 font-semibold">Total Photos &amp; Videos</div>
+          <div id="dev-metric-total" class="font-serif text-2xl font-semibold text-emerald-800 mt-0.5">0</div>
+        </div>
+      </div>
+
+      <!-- Dev Navigation Tabs -->
+      <div class="px-5 sm:px-7 pt-2 bg-silk-50 border-b border-gold-500/20 flex items-center gap-4">
+        <button id="dev-tab-btn-creators" onclick="switchDevPanelTab('creators')" class="py-2.5 px-2 text-xs sm:text-sm font-bold border-b-2 border-gold-600 text-gold-700 transition-colors">
+          <span data-i18n="devTabCreators">Creators &amp; Users</span> (<span id="dev-count-creators">0</span>)
+        </button>
+        <button id="dev-tab-btn-media" onclick="switchDevPanelTab('media')" class="py-2.5 px-2 text-xs sm:text-sm font-bold border-b-2 border-transparent text-taupe-500 hover:text-espresso-900 transition-colors">
+          <span data-i18n="devTabMedia">All Uploaded Media</span> (<span id="dev-count-media">0</span>)
+        </button>
+      </div>
+
+      <!-- Dev Content Viewport -->
+      <div class="flex-1 overflow-y-auto p-5 sm:p-7 bg-silk-50/50">
+        <div id="dev-creators-container" class="space-y-3"></div>
+        <div id="dev-media-container" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 5: LUXURY CONFIRMATION DIALOG (ZERO alert() OR confirm())
+  ====================================================================== -->
+  <div id="confirm-dialog" class="fixed inset-0 z-[80] hidden bg-espresso-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-gold-500/35 rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-modal">
+      <div class="w-11 h-11 rounded-full bg-red-50 border border-red-200 text-red-700 flex items-center justify-center mb-3.5">
+        <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+      </div>
+      <h3 id="confirm-dialog-title" class="font-serif text-2xl font-semibold text-espresso-900">Confirm Delete</h3>
+      <p id="confirm-dialog-msg" class="text-xs sm:text-sm text-taupe-600 mt-1.5 mb-6 leading-relaxed">
+        Are you sure you want to delete this permanently?
+      </p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button onclick="closeConfirmDialog()" data-i18n="cancelBtn" class="px-4 py-2 rounded-full bg-silk-100 hover:bg-silk-200 text-espresso-800 text-xs font-semibold transition-colors">
+          Cancel
+        </button>
+        <button id="confirm-dialog-action-btn" data-i18n="deleteBtn" class="px-5 py-2 rounded-full bg-red-700 hover:bg-red-800 text-white text-xs font-semibold transition-colors">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION ENGINE: FIREBASE RTDB REST + SSE, IDB & I18N TRANSLATOR
+  ====================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * CONFIGURED FIREBASE REALTIME DATABASE LINK (NO API KEYS REQUIRED)
+     * Console Reference:
+     * https://console.firebase.google.com/project/login-c8344/database/login-c8344-default-rtdb/data/~2F?hl=en-IN
+     * =========================================================================
+     */
+    const FIREBASE_DATABASE_URL = "https://login-c8344-default-rtdb.firebaseio.com";
+
+    const IDB_NAME = "EternalVowsLuxuryArchiveDB";
+    const IDB_VERSION = 1;
+    const IDB_STORE_MEDIA = "media";
+    const IDB_STORE_CREATORS = "creators";
+    const LOCAL_META_KEY = "eternalvows_luxury_meta_v1";
+    const ACTIVE_SESSION_KEY = "eternalvows_luxury_session_v1";
+    const LANG_STORAGE_KEY = "eternalVows_lang";
+
+    /* -----------------------------------------------------------------------
+       COMPLETE MULTI-LANGUAGE DICTIONARY (ENGLISH, BENGALI, ASSAMESE, HINDI)
+    ------------------------------------------------------------------------ */
+    const TRANSLATIONS = {
+      en: {
+        langShort: "EN",
+        langName: "English",
+        brandTagline: "Live Wedding Photos & Videos",
+        liveStatus: "Live Gallery",
+        localStatus: "Saved on Device",
+        searchPlaceholder: "Search photos and videos by title...",
+        heroBadge: "Instant Wedding Updates",
+        heroTitleMain: "Live Wedding Photos & Videos,",
+        heroTitleAccent: "Shared Instantly.",
+        heroSubtitle: "Watch wedding photos and videos as soon as they are uploaded. Every photo and video stays saved permanently until the creator deletes it.",
+        statTotal: "Total",
+        statPhotos: "Photos",
+        statVideos: "Videos",
+        statCreators: "Creators",
+        filterAll: "All",
+        filterPhotos: "Photos",
+        filterVideos: "Videos",
+        filterCeremony: "Ceremony",
+        filterReception: "Reception",
+        filterSangeet: "Sangeet",
+        filterHaldi: "Haldi",
+        filterPreWedding: "Pre-Wedding",
+        searchShowingFor: "Showing results for",
+        searchFound: "found",
+        resetSearch: "Clear Search",
+        emptyTitle: "No Photos or Videos Found",
+        emptySubtitle: "Nothing matches your search yet. Clear the filter or open My Studio to upload new wedding photos and videos.",
+        emptyBtn: "Upload Photos & Videos",
+        navGallery: "Gallery",
+        navSearch: "Search",
+        navVideos: "Videos",
+        navMyStudio: "My Studio",
+        headerSignInBtn: "Creator Login / Upload",
+        headerMyStudioBtn: "My Studio",
+        badgePhoto: "Photo",
+        badgeVideo: "Video",
+        uploadedBy: "Uploaded by",
+        justNow: "Just now",
+        minAgo: "m ago",
+        hrAgo: "h ago",
+        dayAgo: "d ago",
+        publishedOn: "Uploaded on",
+        downloadBtn: "Download",
+        closeBtn: "Close",
+        cancelBtn: "Cancel",
+        deleteBtn: "Delete",
+        authModalTitle: "Creator Account",
+        authModalSubtitle: "Sign in or create an account to upload and manage your wedding photos and videos",
+        signInBtn: "Sign In",
+        createAccountBtn: "Create Account",
+        loginIdentifierLabel: "Email or Phone Number",
+        loginIdentifierPlaceholder: "Enter your email or phone number",
+        passwordLabel: "Password",
+        passwordPlaceholder: "Enter your password",
+        signInSubmitBtn: "Sign In to My Studio",
+        autofillDemoBtn: "Fill Demo Account",
+        fullNameLabel: "Full Name *",
+        fullNamePlaceholder: "Enter your full name",
+        phoneLabel: "Phone Number *",
+        phonePlaceholder: "+91 98765 43210",
+        roleLabel: "Your Role *",
+        rolePhotographer: "Photographer",
+        roleVideographer: "Videographer",
+        roleBrideGroom: "Bride / Groom",
+        roleFamily: "Family Member",
+        rolePlanner: "Wedding Planner",
+        emailLabel: "Email Address *",
+        emailPlaceholder: "you@example.com",
+        createPasswordLabel: "Create Password *",
+        createPasswordPlaceholder: "At least 4 characters",
+        registerSubmitBtn: "Create Account & Continue",
+        signOutBtn: "Sign Out",
+        uploadFormTitle: "Upload New Photo or Video",
+        uploadFormSubtitle: "Your photo or video appears in the gallery right away and stays saved permanently until you delete it.",
+        titleLabel: "Photo or Video Title *",
+        titlePlaceholder: "e.g. Wedding Ceremony Highlights",
+        categoryLabel: "Wedding Event",
+        uploadMethodLabel: "Upload From",
+        methodDeviceFile: "Phone / Computer File",
+        methodDirectLink: "Video / Photo Link",
+        chooseFileLabel: "Choose Photo or Video *",
+        dropzonePrompt: "Tap here to choose a Photo or Video",
+        dropzoneHint: "JPG, PNG photos • MP4 videos up to 6 MB",
+        directUrlLabel: "Photo or Video Link (.mp4 / .jpg) *",
+        mediaTypeLabel: "File Type",
+        typePhoto: "Photo",
+        typeVideo: "Video",
+        shortNoteLabel: "Short Note (Optional)",
+        shortNotePlaceholder: "Write a short note about this photo or video...",
+        publishNowBtn: "Upload Now",
+        publishingBtn: "Uploading...",
+        myUploadsTitle: "My Uploaded Photos & Videos",
+        myUploadsSubtitle: "Saved permanently until you delete them from your account.",
+        itemsCountSuffix: "Items",
+        itemCountSingle: "Item",
+        noUploadsYetTitle: "No uploads yet",
+        noUploadsYetSubtitle: "Use the form on the left to upload your first wedding photo or video.",
+        deleteFromAccountBtn: "Delete",
+        devPanelTitle: "Developer Panel",
+        devPanelSubtitle: "Remove creators or users and view or delete any uploaded photos and videos.",
+        devStatCreators: "Registered Creators",
+        devStatPhotos: "Total Photos",
+        devStatVideos: "Total Videos",
+        devStatTotalMedia: "Total Uploads",
+        devTabCreators: "Creators & Users",
+        devTabMedia: "All Uploaded Media",
+        devNoCreators: "No registered creators or users found.",
+        devNoMedia: "No photos or videos uploaded yet.",
+        uploadsBadge: "uploads",
+        phoneText: "Phone",
+        emailText: "Email",
+        creatorText: "Creator",
+        removeUserBtn: "Remove User",
+        viewBtn: "View",
+        deleteMediaBtn: "Delete Media",
+        confirmDeleteTitle: "Delete Photo or Video?",
+        confirmDeleteMsg: "Are you sure you want to permanently delete \"{title}\"? It will be removed for everyone.",
+        confirmRemoveCreatorTitle: "Remove Creator Account?",
+        confirmRemoveCreatorMsg: "Remove \"{name}\" ({phone}) and permanently delete all photos and videos uploaded by this account?",
+        removeCreatorAction: "Remove User",
+        toastDuplicateAccount: "An account with this email or phone number already exists.",
+        toastWelcomeNew: "Welcome, {name}! Your account is ready.",
+        toastInvalidLogin: "Wrong email/phone or password. Please try again.",
+        toastWelcomeBack: "Welcome back, {name}!",
+        toastSignedOut: "You have signed out.",
+        toastSelectFileFirst: "Please choose a photo or video file first.",
+        toastEnterUrlFirst: "Please enter a photo or video link.",
+        toastVideoTooLarge: "Video is larger than 6 MB. Please upload a shorter clip (under 6 MB) or choose 'Video / Photo Link' and paste an .mp4 URL.",
+        toastPublishSuccess: "Uploaded! Everyone can now see it in the gallery.",
+        toastDeleteSuccess: "Deleted permanently.",
+        toastCreatorRemoved: "Removed user \"{name}\" and {count} uploads.",
+        toastDownloadStart: "Downloading to your device...",
+        toastDevUnlocked: "Developer Panel opened."
+      },
+      bn: {
+        langShort: "বাংলা",
+        langName: "বাংলা",
+        brandTagline: "লাইভ বিয়ের ছবি ও ভিডিও গ্যালারি",
+        liveStatus: "লাইভ গ্যালারি",
+        localStatus: "ডিভাইসে সেভ",
+        searchPlaceholder: "শিরোনাম দিয়ে ছবি এবং ভিডিও খুঁজুন...",
+        heroBadge: "তাৎক্ষণিক বিয়ের আপডেট",
+        heroTitleMain: "লাইভ বিয়ের ছবি ও ভিডিও,",
+        heroTitleAccent: "সাথে সাথে দেখুন।",
+        heroSubtitle: "আপলোড করার সাথে সাথেই বিয়ের ছবি এবং ভিডিও দেখুন। ক্রিয়েটর নিজের অ্যাকাউন্ট থেকে ডিলিট না করা পর্যন্ত প্রতিটি ছবি ও ভিডিও স্থায়ীভাবে সেভ থাকবে।",
+        statTotal: "মোট",
+        statPhotos: "ছবি",
+        statVideos: "ভিডিও",
+        statCreators: "ক্রিয়েটর",
+        filterAll: "সব",
+        filterPhotos: "ছবি",
+        filterVideos: "ভিডিও",
+        filterCeremony: "বিয়ের অনুষ্ঠান",
+        filterReception: "বৌভাত / রিসেপশন",
+        filterSangeet: "সঙ্গীত",
+        filterHaldi: "গায়ে হলুদ",
+        filterPreWedding: "প্রি-ওয়েডিং",
+        searchShowingFor: "ফলাফল দেখানো হচ্ছে:",
+        searchFound: "টি পাওয়া গেছে",
+        resetSearch: "সার্চ মুছুন",
+        emptyTitle: "কোনো ছবি বা ভিডিও পাওয়া যায়নি",
+        emptySubtitle: "আপনার খোঁজা নামের সাথে কোনো ছবি বা ভিডিও মেলেনি। ফিল্টার মুছুন অথবা নতুন আপলোড করতে মাই স্টুডিও খুলুন।",
+        emptyBtn: "ছবি ও ভিডিও আপলোড করুন",
+        navGallery: "গ্যালারি",
+        navSearch: "খুঁজুন",
+        navVideos: "ভিডিও",
+        navMyStudio: "মাই স্টুডিও",
+        headerSignInBtn: "ক্রিয়েটর লগইন / আপলোড",
+        headerMyStudioBtn: "মাই স্টুডিও",
+        badgePhoto: "ছবি",
+        badgeVideo: "ভিডিও",
+        uploadedBy: "আপলোড করেছেন",
+        justNow: "এইমাত্র",
+        minAgo: "মি. আগে",
+        hrAgo: "ঘণ্টা আগে",
+        dayAgo: "দিন আগে",
+        publishedOn: "আপলোডের সময়",
+        downloadBtn: "ডাউনলোড",
+        closeBtn: "বন্ধ করুন",
+        cancelBtn: "বাতিল",
+        deleteBtn: "ডিলিট",
+        authModalTitle: "ক্রিয়েটর অ্যাকাউন্ট",
+        authModalSubtitle: "বিয়ের ছবি ও ভিডিও আপলোড করতে সাইন ইন করুন বা নতুন অ্যাকাউন্ট তৈরি করুন",
+        signInBtn: "সাইন ইন",
+        createAccountBtn: "অ্যাকাউন্ট তৈরি করুন",
+        loginIdentifierLabel: "ইমেইল বা ফোন নম্বর",
+        loginIdentifierPlaceholder: "আপনার ইমেইল বা ফোন নম্বর লিখুন",
+        passwordLabel: "পাসওয়ার্ড",
+        passwordPlaceholder: "পাসওয়ার্ড লিখুন",
+        signInSubmitBtn: "মাই স্টুডিওতে প্রবেশ করুন",
+        autofillDemoBtn: "ডেমো অ্যাকাউন্ট তথ্য বসান",
+        fullNameLabel: "পূর্ণ নাম *",
+        fullNamePlaceholder: "আপনার পূর্ণ নাম লিখুন",
+        phoneLabel: "ফোন নম্বর *",
+        phonePlaceholder: "+91 98765 43210",
+        roleLabel: "আপনার ভূমিকা *",
+        rolePhotographer: "ফটোগ্রাফার",
+        roleVideographer: "ভিডিওগ্রাফার",
+        roleBrideGroom: "বর / কনে",
+        roleFamily: "পরিবারের সদস্য",
+        rolePlanner: "ওয়েডিং প্ল্যানার",
+        emailLabel: "ইমেইল ঠিকানা *",
+        emailPlaceholder: "you@example.com",
+        createPasswordLabel: "পাসওয়ার্ড তৈরি করুন *",
+        createPasswordPlaceholder: "কমপক্ষে ৪ অক্ষর",
+        registerSubmitBtn: "অ্যাকাউন্ট তৈরি করুন ও এগিয়ে যান",
+        signOutBtn: "সাইন আউট",
+        uploadFormTitle: "নতুন ছবি বা ভিডিও আপলোড করুন",
+        uploadFormSubtitle: "আপনার ছবি বা ভিডিও সাথে সাথে গ্যালারিতে দেখা যাবে এবং আপনি ডিলিট না করা পর্যন্ত সেভ থাকবে।",
+        titleLabel: "ছবি বা ভিডিওর শিরোনাম *",
+        titlePlaceholder: "যেমন: বিয়ের শুভ মুহূর্ত",
+        categoryLabel: "বিয়ের অনুষ্ঠান",
+        uploadMethodLabel: "আপলোডের মাধ্যম",
+        methodDeviceFile: "ফোন / কম্পিউটার ফাইল",
+        methodDirectLink: "ভিডিও / ছবির লিংক",
+        chooseFileLabel: "ছবি বা ভিডিও বেছে নিন *",
+        dropzonePrompt: "ছবি বা ভিডিও বেছে নিতে এখানে চাপুন",
+        dropzoneHint: "JPG, PNG ছবি • ৬ MB পর্যন্ত MP4 ভিডিও",
+        directUrlLabel: "ছবি বা ভিডিওর লিংক (.mp4 / .jpg) *",
+        mediaTypeLabel: "ফাইলের ধরন",
+        typePhoto: "ছবি",
+        typeVideo: "ভিডিও",
+        shortNoteLabel: "সংক্ষিপ্ত নোট (ঐচ্ছিক)",
+        shortNotePlaceholder: "এই ছবি বা ভিডিও সম্পর্কে কিছু লিখুন...",
+        publishNowBtn: "এখনই আপলোড করুন",
+        publishingBtn: "আপলোড হচ্ছে...",
+        myUploadsTitle: "আমার আপলোড করা ছবি ও ভিডিও",
+        myUploadsSubtitle: "আপনি ডিলিট না করা পর্যন্ত স্থায়ীভাবে সেভ থাকবে।",
+        itemsCountSuffix: "টি আইটেম",
+        itemCountSingle: "টি আইটেম",
+        noUploadsYetTitle: "এখনও কোনো আপলোড নেই",
+        noUploadsYetSubtitle: "আপনার প্রথম বিয়ের ছবি বা ভিডিও আপলোড করতে বাম পাশের ফর্মটি ব্যবহার করুন।",
+        deleteFromAccountBtn: "ডিলিট",
+        devPanelTitle: "ডেভেলপার প্যানেল",
+        devPanelSubtitle: "ক্রিয়েটর বা ইউজার সরান এবং আপলোড করা সমস্ত ছবি ও ভিডিও দেখুন বা ডিলিট করুন।",
+        devStatCreators: "নিবন্ধিত ক্রিয়েটর",
+        devStatPhotos: "মোট ছবি",
+        devStatVideos: "মোট ভিডিও",
+        devStatTotalMedia: "মোট আপলোড",
+        devTabCreators: "ক্রিয়েটর ও ইউজার",
+        devTabMedia: "সব আপলোড করা মিডিয়া",
+        devNoCreators: "কোনো নিবন্ধিত ক্রিয়েটর বা ইউজার পাওয়া যায়নি।",
+        devNoMedia: "এখনও কোনো ছবি বা ভিডিও আপলোড করা হয়নি।",
+        uploadsBadge: "টি আপলোড",
+        phoneText: "ফোন",
+        emailText: "ইমেইল",
+        creatorText: "ক্রিয়েটর",
+        removeUserBtn: "ইউজার সরান",
+        viewBtn: "দেখুন",
+        deleteMediaBtn: "মিডিয়া ডিলিট",
+        confirmDeleteTitle: "ছবি বা ভিডিও ডিলিট করবেন?",
+        confirmDeleteMsg: "আপনি কি নিশ্চিতভাবে \"{title}\" স্থায়ীভাবে ডিলিট করতে চান? এটি সবার গ্যালারি থেকে মুছে যাবে।",
+        confirmRemoveCreatorTitle: "ক্রিয়েটর অ্যাকাউন্ট সরাবেন?",
+        confirmRemoveCreatorMsg: "\"{name}\" ({phone}) এবং এই অ্যাকাউন্টের আপলোড করা সমস্ত ছবি ও ভিডিও স্থায়ীভাবে মুছে ফেলবেন?",
+        removeCreatorAction: "ইউজার সরান",
+        toastDuplicateAccount: "এই ইমেইল বা ফোন নম্বর দিয়ে ইতিমধ্যে অ্যাকাউন্ট তৈরি করা আছে।",
+        toastWelcomeNew: "স্বাগতম, {name}! আপনার অ্যাকাউন্ট তৈরি হয়েছে।",
+        toastInvalidLogin: "ভুল ইমেইল/ফোন বা পাসওয়ার্ড। আবার চেষ্টা করুন।",
+        toastWelcomeBack: "আবার স্বাগতম, {name}!",
+        toastSignedOut: "আপনি সাইন আউট করেছেন।",
+        toastSelectFileFirst: "অনুগ্রহ করে প্রথমে একটি ছবি বা ভিডিও ফাইল বেছে নিন।",
+        toastEnterUrlFirst: "অনুগ্রহ করে একটি ছবি বা ভিডিওর লিংক দিন।",
+        toastVideoTooLarge: "ভিডিওটি ৬ MB-এর চেয়ে বড়। অনুগ্রহ করে ৬ MB-এর কম সময়ের ভিডিও দিন অথবা 'ভিডিও / ছবির লিংক' বেছে নিয়ে .mp4 লিংক দিন।",
+        toastPublishSuccess: "আপলোড সম্পন্ন! সবাই এখন গ্যালারিতে এটি দেখতে পাবে।",
+        toastDeleteSuccess: "স্থায়ীভাবে ডিলিট করা হয়েছে।",
+        toastCreatorRemoved: "ইউজার \"{name}\" এবং {count}টি আপলোড সরানো হয়েছে।",
+        toastDownloadStart: "আপনার ডিভাইসে ডাউনলোড হচ্ছে...",
+        toastDevUnlocked: "ডেভেলপার প্যানেল খোলা হয়েছে।"
+      },
+      as: {
+        langShort: "অসমীয়া",
+        langName: "অসমীয়া",
+        brandTagline: "লাইভ বিয়াৰ ফটো আৰু ভিডিঅ' গেলাৰী",
+        liveStatus: "লাইভ গেলাৰী",
+        localStatus: "ডিভাইচত ছেভ",
+        searchPlaceholder: "শিৰোনামেৰে ফটো আৰু ভিডিঅ' বিচাৰক...",
+        heroBadge: "তাৎক্ষণিক বিয়াৰ আপডেট",
+        heroTitleMain: "লাইভ বিয়াৰ ফটো আৰু ভিডিঅ',",
+        heroTitleAccent: "লগে লগে চাওক।",
+        heroSubtitle: "আপলোড কৰাৰ লগে লগে বিয়াৰ ফটো আৰু ভিডিঅ' চাওক। ক্ৰিয়েটৰে নিজৰ একাউণ্টৰ পৰা ডিলিট নকৰালৈকে প্ৰতিটো আপলোড স্থায়ীভাৱে ছেভ হৈ থাকিব।",
+        statTotal: "মুঠ",
+        statPhotos: "ফটো",
+        statVideos: "ভিডিঅ'",
+        statCreators: "ক্ৰিয়েটৰ",
+        filterAll: "সকলো",
+        filterPhotos: "ফটো",
+        filterVideos: "ভিডিঅ'",
+        filterCeremony: "বিয়াৰ অনুষ্ঠান",
+        filterReception: "অভ্যৰ্থনা (ৰিচেপচন)",
+        filterSangeet: "সংগীত",
+        filterHaldi: "হালধি (নোৱনি)",
+        filterPreWedding: "প্ৰি-ৱেডিং",
+        searchShowingFor: "ফলাফল দেখুওৱা হৈছে:",
+        searchFound: "টা পোৱা গৈছে",
+        resetSearch: "চাৰ্চ মচক",
+        emptyTitle: "কোনো ফটো বা ভিডিঅ' পোৱা নগ'ল",
+        emptySubtitle: "আপোনাৰ সন্ধানৰ সৈতে কোনো ফটো বা ভিডিঅ' মিলা নাই। ফিল্টাৰ আঁতৰাওক বা নতুন আপলোড কৰিবলৈ মাই ষ্টুডিঅ' খোলক।",
+        emptyBtn: "ফটো আৰু ভিডিঅ' আপলোড কৰক",
+        navGallery: "গেলাৰী",
+        navSearch: "বিচাৰক",
+        navVideos: "ভিডিঅ'",
+        navMyStudio: "মাই ষ্টুডিঅ'",
+        headerSignInBtn: "ক্ৰিয়েটৰ লগইন / আপলোড",
+        headerMyStudioBtn: "মাই ষ্টুডিঅ'",
+        badgePhoto: "ফটো",
+        badgeVideo: "ভিডিঅ'",
+        uploadedBy: "আপলোড কৰিছে",
+        justNow: "এইমাত্ৰ",
+        minAgo: "মি. আগতে",
+        hrAgo: "ঘণ্টা আগতে",
+        dayAgo: "দিন আগতে",
+        publishedOn: "আপলোডৰ সময়",
+        downloadBtn: "ডাউনলোড",
+        closeBtn: "বন্ধ কৰক",
+        cancelBtn: "বাতিল",
+        deleteBtn: "ডিলিট",
+        authModalTitle: "ক্ৰিয়েটৰ একাউণ্ট",
+        authModalSubtitle: "বিয়াৰ ফটো আৰু ভিডিঅ' আপলোড কৰিবলৈ ছাইন ইন কৰক বা নতুন একাউণ্ট বনাওক",
+        signInBtn: "ছাইন ইন",
+        createAccountBtn: "একাউণ্ট বনাওক",
+        loginIdentifierLabel: "ইমেইল বা ফোন নম্বৰ",
+        loginIdentifierPlaceholder: "আপোনাৰ ইমেইল বা ফোন নম্বৰ লিখক",
+        passwordLabel: "পাছৱৰ্ড",
+        passwordPlaceholder: "পাছৱৰ্ড লিখক",
+        signInSubmitBtn: "মাই ষ্টুডিঅ'ত প্ৰৱেশ কৰক",
+        autofillDemoBtn: "ডেমো একাউণ্টৰ তথ্য ভৰাওক",
+        fullNameLabel: "সম্পূৰ্ণ নাম *",
+        fullNamePlaceholder: "আপোনাৰ সম্পূৰ্ণ নাম লিখক",
+        phoneLabel: "ফোন নম্বৰ *",
+        phonePlaceholder: "+91 98765 43210",
+        roleLabel: "আপোনাৰ ভূমিকা *",
+        rolePhotographer: "ফটোগ্ৰাফাৰ",
+        roleVideographer: "ভিডিঅ'গ্ৰাফাৰ",
+        roleBrideGroom: "দৰা / কইনা",
+        roleFamily: "পৰিয়ালৰ সদস্য",
+        rolePlanner: "ৱেডিং প্লেনাৰ",
+        emailLabel: "ইমেইল ঠিকনা *",
+        emailPlaceholder: "you@example.com",
+        createPasswordLabel: "পাছৱৰ্ড বনাওক *",
+        createPasswordPlaceholder: "কমেও ৪টা আখৰ",
+        registerSubmitBtn: "একাউণ্ট বনাওক আৰু আগবাঢ়ক",
+        signOutBtn: "ছাইন আউট",
+        uploadFormTitle: "নতুন ফটো বা ভিডিঅ' আপলোড কৰক",
+        uploadFormSubtitle: "আপোনাৰ ফটো বা ভিডিঅ' লগে লগে গেলাৰীত দেখা যাব আৰু আপুনি ডিলিট নকৰালৈকে ছেভ হৈ থাকিব।",
+        titleLabel: "ফটো বা ভিডিঅ'ৰ শিৰোনাম *",
+        titlePlaceholder: "যেনে: বিয়াৰ মধুৰ মুহূৰ্ত",
+        categoryLabel: "বিয়াৰ অনুষ্ঠান",
+        uploadMethodLabel: "আপলোডৰ মাধ্যম",
+        methodDeviceFile: "ফোন / কম্পিউটাৰ ফাইল",
+        methodDirectLink: "ভিডিঅ' / ফটোৰ লিংক",
+        chooseFileLabel: "ফটো বা ভিডিঅ' বাছনি কৰক *",
+        dropzonePrompt: "ফটো বা ভিডিঅ' বাছনি কৰিবলৈ ইয়াত টিপক",
+        dropzoneHint: "JPG, PNG ফটো • ৬ MB লৈকে MP4 ভিডিঅ'",
+        directUrlLabel: "ফটো বা ভিডিঅ'ৰ লিংক (.mp4 / .jpg) *",
+        mediaTypeLabel: "ফাইলৰ ধৰণ",
+        typePhoto: "ফটো",
+        typeVideo: "ভিডিঅ'",
+        shortNoteLabel: "চমু টোকা (ঐচ্ছিক)",
+        shortNotePlaceholder: "এই ফটো বা ভিডিঅ'টোৰ বিষয়ে চমুকৈ লিখক...",
+        publishNowBtn: "এতিয়াই আপলোড কৰক",
+        publishingBtn: "আপলোড হৈ আছে...",
+        myUploadsTitle: "মোৰ আপলোড কৰা ফটো আৰু ভিডিঅ'",
+        myUploadsSubtitle: "আপুনি ডিলিট নকৰালৈকে স্থায়ীভাৱে ছেভ হৈ থাকিব।",
+        itemsCountSuffix: "টা আইটেম",
+        itemCountSingle: "টা আইটেম",
+        noUploadsYetTitle: "এতিয়ালৈকে কোনো আপলোড নাই",
+        noUploadsYetSubtitle: "আপোনাৰ প্ৰথম বিয়াৰ ফটো বা ভিডিঅ' আপলোড কৰিবলৈ বাওঁফালৰ ফৰ্মখন ব্যৱহাৰ কৰক।",
+        deleteFromAccountBtn: "ডিলিট",
+        devPanelTitle: "ডেভেলপাৰ পেনেল",
+        devPanelSubtitle: "ক্ৰিয়েটৰ বা ইউজাৰ আঁতৰাওক আৰু আপলোড কৰা সকলো ফটো আৰু ভিডিঅ' চাওক বা ডিলিট কৰক।",
+        devStatCreators: "পঞ্জীয়নভুক্ত ক্ৰিয়েটৰ",
+        devStatPhotos: "মুঠ ফটো",
+        devStatVideos: "মুঠ ভিডিঅ'",
+        devStatTotalMedia: "মুঠ আপলোড",
+        devTabCreators: "ক্ৰিয়েটৰ আৰু ইউজাৰ",
+        devTabMedia: "সকলো আপলোড কৰা মিডিয়া",
+        devNoCreators: "কোনো পঞ্জীয়নভুক্ত ক্ৰিয়েটৰ বা ইউজাৰ পোৱা নগ'ল।",
+        devNoMedia: "এতিয়ালৈকে কোনো ফটো বা ভিডিঅ' আপলোড কৰা হোৱা নাই।",
+        uploadsBadge: "টা আপলোড",
+        phoneText: "ফোন",
+        emailText: "ইমেইল",
+        creatorText: "ক্ৰিয়েটৰ",
+        removeUserBtn: "ইউজাৰ আঁতৰাওক",
+        viewBtn: "চাওক",
+        deleteMediaBtn: "মিডিয়া ডিলিট",
+        confirmDeleteTitle: "ফটো বা ভিডিঅ' ডিলিট কৰিবনে?",
+        confirmDeleteMsg: "আপুনি নিশ্চিতভাৱে \"{title}\" স্থায়ীভাৱে ডিলিট কৰিব বিচাৰেনে? ই সকলোৰে গেলাৰীৰ পৰা আঁতৰি যাব।",
+        confirmRemoveCreatorTitle: "ক্ৰিয়েটৰ একাউণ্ট আঁতৰাবনে?",
+        confirmRemoveCreatorMsg: "\"{name}\" ({phone}) আৰু এই একাউণ্টৰ দ্বাৰা আপলোড কৰা সকলো ফটো আৰু ভিডিঅ' স্থায়ীভাৱে মচি পেলাবনে?",
+        removeCreatorAction: "ইউজাৰ আঁতৰাওক",
+        toastDuplicateAccount: "এই ইমেইল বা ফোন নম্বৰেৰে ইতিমধ্যে একাউণ্ট খোলা আছে।",
+        toastWelcomeNew: "স্বাগতম, {name}! আপোনাৰ একাউণ্ট সাজু হৈছে।",
+        toastInvalidLogin: "ভুল ইমেইল/ফোন বা পাছৱৰ্ড। আকৌ চেষ্টা কৰক।",
+        toastWelcomeBack: "পুনৰ স্বাগতম, {name}!",
+        toastSignedOut: "আপুনি ছাইন আউট কৰিছে।",
+        toastSelectFileFirst: "অনুগ্ৰহ কৰি প্ৰথমে এটা ফটো বা ভিডিঅ' ফাইল বাছনি কৰক।",
+        toastEnterUrlFirst: "অনুগ্ৰহ কৰি এটা ফটো বা ভিডিঅ'ৰ লিংক দিয়ক।",
+        toastVideoTooLarge: "ভিডিঅ'টো ৬ MB-তকৈ ডাঙৰ। অনুগ্ৰহ কৰি ৬ MB-তকৈ সৰু ভিডিঅ' দিয়ক বা 'ভিডিঅ' / ফটোৰ লিংক' বাছনি কৰি .mp4 লিংক দিয়ক।",
+        toastPublishSuccess: "আপলোড সম্পূৰ্ণ হ'ল! এতিয়া সকলোৱে গেলাৰীত চাব পাৰিব।",
+        toastDeleteSuccess: "স্থায়ীভাৱে ডিলিট কৰা হ'ল।",
+        toastCreatorRemoved: "ইউজাৰ \"{name}\" আৰু {count}টা আপলোড আঁতৰোৱা হ'ল।",
+        toastDownloadStart: "আপোনাৰ ডিভাইচলৈ ডাউনলোড হৈ আছে...",
+        toastDevUnlocked: "ডেভেলপাৰ পেনেল খোলা হৈছে।"
+      },
+      hi: {
+        langShort: "हिन्दी",
+        langName: "हिन्दी",
+        brandTagline: "लाइव शादी की फोटो और वीडियो गैलरी",
+        liveStatus: "लाइव गैलरी",
+        localStatus: "डिवाइस पर सेव",
+        searchPlaceholder: "शीर्षक से फोटो और वीडियो खोजें...",
+        heroBadge: "तुरंत शादी के अपडेट",
+        heroTitleMain: "लाइव शादी की फोटो और वीडियो,",
+        heroTitleAccent: "तुरंत देखें।",
+        heroSubtitle: "अपलोड होते ही शादी की फोटो और वीडियो देखें। क्रिएटर द्वारा अपने अकाउंट से डिलीट करने तक हर फोटो और वीडियो हमेशा के लिए सेव रहता है।",
+        statTotal: "कुल",
+        statPhotos: "फोटो",
+        statVideos: "वीडियो",
+        statCreators: "क्रिएटर",
+        filterAll: "सभी",
+        filterPhotos: "फोटो",
+        filterVideos: "वीडियो",
+        filterCeremony: "विवाह समारोह",
+        filterReception: "रिसेप्शन",
+        filterSangeet: "संगीत",
+        filterHaldi: "हल्दी",
+        filterPreWedding: "प्री-वेडिंग",
+        searchShowingFor: "इसके परिणाम दिखाए जा रहे हैं:",
+        searchFound: "मिले",
+        resetSearch: "खोज हटाएं",
+        emptyTitle: "कोई फोटो या वीडियो नहीं मिला",
+        emptySubtitle: "आपकी खोज से कोई फोटो या वीडियो मेल नहीं खाता। फ़िल्टर हटाएं या नए फोटो-वीडियो अपलोड करने के लिए माय स्टूडियो खोलें।",
+        emptyBtn: "फोटो और वीडियो अपलोड करें",
+        navGallery: "गैलरी",
+        navSearch: "खोजें",
+        navVideos: "वीडियो",
+        navMyStudio: "माय स्टूडियो",
+        headerSignInBtn: "क्रिएटर लॉगिन / अपलोड",
+        headerMyStudioBtn: "माय स्टूडियो",
+        badgePhoto: "फोटो",
+        badgeVideo: "वीडियो",
+        uploadedBy: "अपलोड किया",
+        justNow: "अभी-अभी",
+        minAgo: "मिनट पहले",
+        hrAgo: "घंटे पहले",
+        dayAgo: "दिन पहले",
+        publishedOn: "अपलोड का समय",
+        downloadBtn: "डाउनलोड",
+        closeBtn: "बंद करें",
+        cancelBtn: "रद्द करें",
+        deleteBtn: "डिलीट",
+        authModalTitle: "क्रिएटर अकाउंट",
+        authModalSubtitle: "शादी की फोटो और वीडियो अपलोड करने के लिए साइन इन करें या नया अकाउंट बनाएं",
+        signInBtn: "साइन इन",
+        createAccountBtn: "अकाउंट बनाएं",
+        loginIdentifierLabel: "ईमेल या फोन नंबर",
+        loginIdentifierPlaceholder: "अपना ईमेल या फोन नंबर लिखें",
+        passwordLabel: "पासवर्ड",
+        passwordPlaceholder: "अपना पासवर्ड लिखें",
+        signInSubmitBtn: "माय स्टूडियो में जाएं",
+        autofillDemoBtn: "डेमो अकाउंट भरें",
+        fullNameLabel: "पूरा नाम *",
+        fullNamePlaceholder: "अपना पूरा नाम लिखें",
+        phoneLabel: "फोन नंबर *",
+        phonePlaceholder: "+91 98765 43210",
+        roleLabel: "आपकी भूमिका *",
+        rolePhotographer: "फोटोग्राफर",
+        roleVideographer: "वीडियोग्राफर",
+        roleBrideGroom: "दूल्हा / दुल्हन",
+        roleFamily: "परिवार के सदस्य",
+        rolePlanner: "वेडिंग प्लानर",
+        emailLabel: "ईमेल पता *",
+        emailPlaceholder: "you@example.com",
+        createPasswordLabel: "पासवर्ड बनाएं *",
+        createPasswordPlaceholder: "कम से कम 4 अक्षर",
+        registerSubmitBtn: "अकाउंट बनाएं और आगे बढ़ें",
+        signOutBtn: "साइन आउट",
+        uploadFormTitle: "नई फोटो या वीडियो अपलोड करें",
+        uploadFormSubtitle: "आपकी फोटो या वीडियो तुरंत गैलरी में दिखाई देगी और आपके डिलीट करने तक हमेशा सेव रहेगी।",
+        titleLabel: "फोटो या वीडियो का शीर्षक *",
+        titlePlaceholder: "जैसे: विवाह के खास पल",
+        categoryLabel: "शादी का समारोह",
+        uploadMethodLabel: "अपलोड का तरीका",
+        methodDeviceFile: "फोन / कंप्यूटर फ़ाइल",
+        methodDirectLink: "वीडियो / फोटो लिंक",
+        chooseFileLabel: "फोटो या वीडियो चुनें *",
+        dropzonePrompt: "फोटो या वीडियो चुनने के लिए यहाँ दबाएं",
+        dropzoneHint: "JPG, PNG फोटो • 6 MB तक के MP4 वीडियो",
+        directUrlLabel: "फोटो या वीडियो लिंक (.mp4 / .jpg) *",
+        mediaTypeLabel: "फ़ाइल का प्रकार",
+        typePhoto: "फोटो",
+        typeVideo: "वीडियो",
+        shortNoteLabel: "संक्षिप्त नोट (वैकल्पिक)",
+        shortNotePlaceholder: "इस फोटो या वीडियो के बारे में कुछ लिखें...",
+        publishNowBtn: "अभी अपलोड करें",
+        publishingBtn: "अपलोड हो रहा है...",
+        myUploadsTitle: "मेरे अपलोड किए गए फोटो और वीडियो",
+        myUploadsSubtitle: "जब तक आप इन्हें अपने अकाउंट से डिलीट नहीं करते, ये हमेशा सेव रहेंगे।",
+        itemsCountSuffix: "आइटम",
+        itemCountSingle: "आइटम",
+        noUploadsYetTitle: "अभी तक कोई अपलोड नहीं",
+        noUploadsYetSubtitle: "अपनी पहली शादी की फोटो या वीडियो अपलोड करने के लिए बाईं ओर दिए फॉर्म का उपयोग करें।",
+        deleteFromAccountBtn: "डिलीट",
+        devPanelTitle: "डेवलपर पैनल",
+        devPanelSubtitle: "क्रिएटर्स या यूज़र्स को हटाएं और अपलोड किए गए सभी फोटो और वीडियो देखें या डिलीट करें।",
+        devStatCreators: "पंजीकृत क्रिएटर्स",
+        devStatPhotos: "कुल फोटो",
+        devStatVideos: "कुल वीडियो",
+        devStatTotalMedia: "कुल अपलोड",
+        devTabCreators: "क्रिएटर्स और यूज़र्स",
+        devTabMedia: "सभी अपलोड मीडिया",
+        devNoCreators: "कोई पंजीकृत क्रिएटर या यूज़र नहीं मिला।",
+        devNoMedia: "अभी तक कोई फोटो या वीडियो अपलोड नहीं किया गया है।",
+        uploadsBadge: "अपलोड",
+        phoneText: "फोन",
+        emailText: "ईमेल",
+        creatorText: "क्रिएटर",
+        removeUserBtn: "यूज़र हटाएं",
+        viewBtn: "देखें",
+        deleteMediaBtn: "मीडिया डिलीट",
+        confirmDeleteTitle: "फोटो या वीडियो डिलीट करें?",
+        confirmDeleteMsg: "क्या आप वाकई \"{title}\" को हमेशा के लिए डिलीट करना चाहते हैं? यह सभी की गैलरी से हट जाएगा।",
+        confirmRemoveCreatorTitle: "क्रिएटर अकाउंट हटाएं?",
+        confirmRemoveCreatorMsg: "क्या आप \"{name}\" ({phone}) और इस अकाउंट द्वारा अपलोड किए गए सभी फोटो और वीडियो को हमेशा के लिए हटाना चाहते हैं?",
+        removeCreatorAction: "यूज़र हटाएं",
+        toastDuplicateAccount: "इस ईमेल या फोन नंबर से पहले से ही एक अकाउंट मौजूद है।",
+        toastWelcomeNew: "स्वागत है, {name}! आपका अकाउंट तैयार है।",
+        toastInvalidLogin: "गलत ईमेल/फोन या पासवर्ड। कृपया पुनः प्रयास करें।",
+        toastWelcomeBack: "पुनः स्वागत है, {name}!",
+        toastSignedOut: "आपने साइन आउट कर लिया है।",
+        toastSelectFileFirst: "कृपया पहले एक फोटो या वीडियो फ़ाइल चुनें।",
+        toastEnterUrlFirst: "कृपया एक फोटो या वीडियो का लिंक दर्ज करें।",
+        toastVideoTooLarge: "वीडियो 6 MB से बड़ा है। कृपया 6 MB से छोटा वीडियो चुनें या 'वीडियो / फोटो लिंक' चुनकर .mp4 लिंक पेस्ट करें।",
+        toastPublishSuccess: "अपलोड हो गया! अब सभी इसे गैलरी में देख सकते हैं।",
+        toastDeleteSuccess: "हमेशा के लिए डिलीट कर दिया गया।",
+        toastCreatorRemoved: "यूज़र \"{name}\" और {count} अपलोड हटा दिए गए।",
+        toastDownloadStart: "आपके डिवाइस पर डाउनलोड हो रहा है...",
+        toastDevUnlocked: "डेवलपर पैनल खुल गया है।"
+      }
+    };
+
+    let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || "en";
+    if (!TRANSLATIONS[currentLang]) currentLang = "en";
+
+    function t(key, vars = {}) {
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+      let str = dict[key] !== undefined ? dict[key] : (TRANSLATIONS.en[key] || key);
+      Object.keys(vars).forEach(k => {
+        str = str.replace(new RegExp(`\\{${k}\\}`, "g"), vars[k]);
+      });
+      return str;
+    }
+
+    function translateCategory(category) {
+      const map = {
+        "Ceremony": "filterCeremony",
+        "Reception": "filterReception",
+        "Sangeet": "filterSangeet",
+        "Haldi": "filterHaldi",
+        "Pre-Wedding": "filterPreWedding"
+      };
+      return map[category] ? t(map[category]) : category;
+    }
+
+    function translateRole(role) {
+      const map = {
+        "Photographer": "rolePhotographer",
+        "Official Photographer": "rolePhotographer",
+        "Videographer": "roleVideographer",
+        "Official Cinematographer": "roleVideographer",
+        "Bride / Groom": "roleBrideGroom",
+        "Family Member": "roleFamily",
+        "Wedding Planner": "rolePlanner"
+      };
+      return map[role] ? t(map[role]) : role;
+    }
+
+    window.toggleLanguageDropdown = function (target) {
+      const menuId = target === "mobile" ? "lang-menu-mobile" : "lang-menu-desktop";
+      const otherId = target === "mobile" ? "lang-menu-desktop" : "lang-menu-mobile";
+      document.getElementById(otherId)?.classList.add("hidden");
+      document.getElementById(menuId)?.classList.toggle("hidden");
+    };
+
+    window.setLanguage = function (langCode) {
+      if (!TRANSLATIONS[langCode]) return;
+      currentLang = langCode;
+      localStorage.setItem(LANG_STORAGE_KEY, langCode);
+      document.documentElement.lang = langCode;
+
+      document.getElementById("lang-menu-desktop")?.classList.add("hidden");
+      document.getElementById("lang-menu-mobile")?.classList.add("hidden");
+
+      applyTranslationsToDOM();
+      updateSyncIndicators(isCloudConnected);
+      renderHeaderCreatorButtons();
+      renderEverything();
+    };
+
+    function applyTranslationsToDOM() {
+      document.getElementById("active-lang-label-desktop").textContent = t("langName");
+      document.getElementById("active-lang-label-mobile").textContent = t("langShort");
+
+      document.querySelectorAll(".lang-option").forEach(btn => {
+        if (btn.dataset.lang === currentLang) {
+          btn.classList.add("bg-silk-100", "text-gold-700", "font-bold");
+        } else {
+          btn.classList.remove("bg-silk-100", "text-gold-700", "font-bold");
+        }
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        el.textContent = t(key);
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        el.setAttribute("placeholder", t(key));
+      });
+
+      document.querySelectorAll("[data-i18n-title]").forEach(el => {
+        const key = el.getAttribute("data-i18n-title");
+        el.setAttribute("title", t(key));
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#desktop-lang-wrapper") && !e.target.closest("#mobile-lang-wrapper") && !e.target.closest("[onclick*='toggleLanguageDropdown']")) {
+        document.getElementById("lang-menu-desktop")?.classList.add("hidden");
+        document.getElementById("lang-menu-mobile")?.classList.add("hidden");
+      }
+    });
+
+    const databaseUrl = normalizeFirebaseDatabaseUrl(FIREBASE_DATABASE_URL);
+    let isCloudConnected = false;
+    let sseConnection = null;
+    let pollingTimer = null;
+    let idbInstance = null;
+
+    let mediaList = [];
+    let creatorList = [];
+    let currentCreator = null;
+    let activeFilter = "All";
+    let searchTerm = "";
+
+    // Curated Starter Creators & Luxury Wedding Gallery
+    const STARTER_CREATORS = [
+      {
+        id: "creator_aarav",
+        name: "Aarav Sharma Couture Films",
+        phone: "+91 98765 43210",
+        email: "aarav@eternalvows.com",
+        role: "Official Photographer",
+        password: "demo",
+        createdAt: new Date(Date.now() - 86400000 * 3).toISOString()
+      },
+      {
+        id: "creator_meera",
+        name: "Meera Kapoor Atelier",
+        phone: "+91 91234 56789",
+        email: "meera@eternalvows.com",
+        role: "Official Cinematographer",
+        password: "demo",
+        createdAt: new Date(Date.now() - 86400000 * 2).toISOString()
+      }
+    ];
+
+    const STARTER_MEDIA = [
+      {
+        id: "starter_1",
+        title: "Sacred Vows Beneath the Rose & Jasmine Mandap",
+        type: "photo",
+        event: "Ceremony",
+        story: "Morning sunlight filtering through thousands of hand-strung ivory blossoms.",
+        url: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85",
+        creatorId: "creator_aarav",
+        creatorName: "Aarav Sharma Couture Films",
+        creatorRole: "Official Photographer",
+        createdAt: new Date(Date.now() - 3600000 * 5).toISOString()
+      },
+      {
+        id: "starter_2",
+        title: "Candlelit First Waltz in the Grand Ballroom",
+        type: "photo",
+        event: "Reception",
+        story: "An intimate champagne toast surrounded by family and warm candlelight.",
+        url: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=85",
+        creatorId: "creator_meera",
+        creatorName: "Meera Kapoor Atelier",
+        creatorRole: "Official Cinematographer",
+        createdAt: new Date(Date.now() - 3600000 * 4).toISOString()
+      },
+      {
+        id: "starter_3",
+        title: "Golden Hour Shoreline Promenade — Teaser Film",
+        type: "video",
+        event: "Pre-Wedding",
+        story: "Captured at dusk just before the evening Sangeet festivities.",
+        url: "https://assets.mixkit.co/videos/preview/mixkit-bride-and-groom-walking-together-on-the-beach-41578-large.mp4",
+        creatorId: "creator_meera",
+        creatorName: "Meera Kapoor Atelier",
+        creatorRole: "Official Cinematographer",
+        createdAt: new Date(Date.now() - 3600000 * 3).toISOString()
+      },
+      {
+        id: "starter_4",
+        title: "Saffron Marigolds & Joyful Haldi Blessings",
+        type: "photo",
+        event: "Haldi",
+        story: "Laughter, turmeric rituals, and showered marigold petals.",
+        url: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=85",
+        creatorId: "creator_aarav",
+        creatorName: "Aarav Sharma Couture Films",
+        creatorRole: "Official Photographer",
+        createdAt: new Date(Date.now() - 3600000 * 2).toISOString()
+      }
+    ];
+
+    /* -----------------------------------------------------------------------
+       1. NORMALIZE FIREBASE RTDB URL (SUPPORTS CONSOLE OR DIRECT RTDB LINK)
+    ------------------------------------------------------------------------ */
+    function normalizeFirebaseDatabaseUrl(raw) {
+      if (!raw || typeof raw !== "string") return "";
+      let clean = raw.trim();
+      if (!clean) return "";
+
+      // Automatically convert Firebase Console database URLs to the direct RTDB endpoint
+      const consoleMatch = clean.match(/console\.firebase\.google\.com\/project\/[^/]+\/database\/([^/?#]+)/i);
+      if (consoleMatch && consoleMatch[1]) {
+        return `https://${consoleMatch[1]}.firebaseio.com`;
+      }
+
+      if (!/^https?:\/\//i.test(clean)) {
+        clean = "https://" + clean;
+      }
+      return clean.replace(/\.json(\?.*)?$/i, "").replace(/\/+$/, "");
+    }
+
+    /* -----------------------------------------------------------------------
+       2. INDEXEDDB PERSISTENT VAULT (OFFLINE / FALLBACK MIRROR)
+    ------------------------------------------------------------------------ */
+    function openIndexedDB() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) {
+          reject(new Error("IndexedDB unavailable"));
+          return;
+        }
+        if (idbInstance) {
+          resolve(idbInstance);
+          return;
+        }
+        const request = indexedDB.open(IDB_NAME, IDB_VERSION);
+        request.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE_MEDIA)) {
+            db.createObjectStore(IDB_STORE_MEDIA, { keyPath: "id" });
+          }
+          if (!db.objectStoreNames.contains(IDB_STORE_CREATORS)) {
+            db.createObjectStore(IDB_STORE_CREATORS, { keyPath: "id" });
+          }
+        };
+        request.onsuccess = (event) => {
+          idbInstance = event.target.result;
+          resolve(idbInstance);
+        };
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function idbGetAll(storeName) {
+      const db = await openIndexedDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, "readonly");
+        const req = tx.objectStore(storeName).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbPutRecord(storeName, record) {
+      const db = await openIndexedDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, "readwrite");
+        const req = tx.objectStore(storeName).put(record);
+        req.onsuccess = () => resolve(record);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbDeleteRecord(storeName, id) {
+      const db = await openIndexedDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, "readwrite");
+        const req = tx.objectStore(storeName).delete(id);
+        req.onsuccess = () => resolve(true);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    /* -----------------------------------------------------------------------
+       3. INITIALIZE FIREBASE REALTIME DATABASE REST + SSE LIVE STREAM
+    ------------------------------------------------------------------------ */
+    async function initDataLayer() {
+      if (sseConnection) {
+        sseConnection.close();
+        sseConnection = null;
+      }
+      if (pollingTimer) {
+        clearInterval(pollingTimer);
+        pollingTimer = null;
+      }
+
+      if (databaseUrl) {
+        try {
+          const [mediaRes, creatorsRes, seededRes] = await Promise.all([
+            fetch(`${databaseUrl}/media.json`),
+            fetch(`${databaseUrl}/creators.json`),
+            fetch(`${databaseUrl}/seeded.json`)
+          ]);
+
+          if (!mediaRes.ok || !creatorsRes.ok || !seededRes.ok) {
+            throw new Error(`HTTP ${mediaRes.status}`);
+          }
+
+          const [mediaData, creatorsData, seededFlag] = await Promise.all([
+            mediaRes.json(),
+            creatorsRes.json(),
+            seededRes.json()
+          ]);
+
+          const hasMedia = mediaData && Object.keys(mediaData).length > 0;
+          const hasCreators = creatorsData && Object.keys(creatorsData).length > 0;
+
+          if (!seededFlag && !hasMedia && !hasCreators) {
+            await seedInitialDataToFirebase();
+          } else {
+            applySnapshotObject({ media: mediaData, creators: creatorsData });
+          }
+
+          isCloudConnected = true;
+          updateSyncIndicators(true);
+          document.getElementById("gallery-loader").classList.add("hidden");
+          syncCreatorSession();
+          renderEverything();
+          startFirebaseRealtimeStream();
+          return;
+        } catch (err) {
+          console.warn("Firebase RTDB connection notice:", err);
+        }
+      }
+
+      isCloudConnected = false;
+      updateSyncIndicators(false);
+      await loadIndexedDBFallbackState();
+    }
+
+    function updateSyncIndicators(connected) {
+      const dot = document.getElementById("live-stream-dot");
+      const label = document.getElementById("live-stream-label");
+
+      if (connected) {
+        if (dot) dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse";
+        if (label) label.textContent = t("liveStatus");
+      } else {
+        if (dot) dot.className = "w-1.5 h-1.5 rounded-full bg-amber-500";
+        if (label) label.textContent = t("localStatus");
+      }
+    }
+
+    async function seedInitialDataToFirebase() {
+      const creatorsMap = {};
+      STARTER_CREATORS.forEach(c => { creatorsMap[c.id] = c; });
+
+      const mediaMap = {};
+      STARTER_MEDIA.forEach(m => { mediaMap[m.id] = m; });
+
+      const patchRes = await fetch(`${databaseUrl}/.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          seeded: true,
+          creators: creatorsMap,
+          media: mediaMap
+        })
+      });
+
+      if (!patchRes.ok) {
+        throw new Error("Could not seed initial wedding gallery");
+      }
+
+      creatorList = [...STARTER_CREATORS];
+      mediaList = [...STARTER_MEDIA].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    }
+
+    function applySnapshotObject(root) {
+      const rawCreators = (root && root.creators) ? root.creators : {};
+      const rawMedia = (root && root.media) ? root.media : {};
+
+      creatorList = Object.values(rawCreators).filter(Boolean);
+      mediaList = Object.values(rawMedia)
+        .filter(Boolean)
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    }
+
+    async function fetchLatestFromFirebase() {
+      if (!databaseUrl) return;
+      try {
+        const [mediaRes, creatorsRes] = await Promise.all([
+          fetch(`${databaseUrl}/media.json`),
+          fetch(`${databaseUrl}/creators.json`)
+        ]);
+        if (mediaRes.ok && creatorsRes.ok) {
+          const [mediaData, creatorsData] = await Promise.all([
+            mediaRes.json(),
+            creatorsRes.json()
+          ]);
+          applySnapshotObject({ media: mediaData, creators: creatorsData });
+          syncCreatorSession();
+          renderEverything();
+        }
+      } catch (err) {
+        console.warn("Background sync warning:", err);
+      }
+    }
+
+    function startFirebaseRealtimeStream() {
+      if (!databaseUrl) return;
+      if (sseConnection) {
+        sseConnection.close();
+      }
+
+      try {
+        sseConnection = new EventSource(`${databaseUrl}/.json`);
+        sseConnection.addEventListener("put", fetchLatestFromFirebase);
+        sseConnection.addEventListener("patch", fetchLatestFromFirebase);
+        sseConnection.onerror = () => {
+          // EventSource auto-reconnects; polling backup below ensures zero missed updates
+        };
+      } catch (_) {
+        // Fallback to polling if EventSource is blocked by environment
+      }
+
+      // Resilient 6-second heartbeat sync backup
+      pollingTimer = setInterval(fetchLatestFromFirebase, 6000);
+    }
+
+    async function loadIndexedDBFallbackState() {
+      try {
+        let meta = {};
+        try {
+          meta = JSON.parse(localStorage.getItem(LOCAL_META_KEY) || "{}");
+        } catch (_) {
+          meta = {};
+        }
+
+        if (!meta.seeded) {
+          for (const creator of STARTER_CREATORS) {
+            await idbPutRecord(IDB_STORE_CREATORS, creator);
+          }
+          for (const item of STARTER_MEDIA) {
+            await idbPutRecord(IDB_STORE_MEDIA, item);
+          }
+          meta.seeded = true;
+          localStorage.setItem(LOCAL_META_KEY, JSON.stringify(meta));
+        }
+
+        const [storedCreators, storedMedia] = await Promise.all([
+          idbGetAll(IDB_STORE_CREATORS),
+          idbGetAll(IDB_STORE_MEDIA)
+        ]);
+
+        creatorList = storedCreators;
+        mediaList = storedMedia.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      } catch (err) {
+        creatorList = [...STARTER_CREATORS];
+        mediaList = [...STARTER_MEDIA].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      }
+
+      document.getElementById("gallery-loader").classList.add("hidden");
+      syncCreatorSession();
+      renderEverything();
+    }
+
+    /* -----------------------------------------------------------------------
+       4. PERSISTENT CRUD OPERATIONS (FIREBASE RTDB REST + IDB MIRROR)
+    ------------------------------------------------------------------------ */
+    async function writeCreatorToStore(creator) {
+      if (isCloudConnected && databaseUrl) {
+        try {
+          const res = await fetch(`${databaseUrl}/creators/${encodeURIComponent(creator.id)}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(creator)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        } catch (err) {
+          console.warn("Firebase write fallback to local vault:", err);
+          isCloudConnected = false;
+          updateSyncIndicators(false);
+        }
+      }
+
+      await idbPutRecord(IDB_STORE_CREATORS, creator).catch(() => {});
+
+      const idx = creatorList.findIndex(c => c.id === creator.id);
+      if (idx >= 0) creatorList[idx] = creator;
+      else creatorList.push(creator);
+
+      renderEverything();
+    }
+
+    async function removeCreatorFromStore(creatorId) {
+      if (isCloudConnected && databaseUrl) {
+        try {
+          const res = await fetch(`${databaseUrl}/creators/${encodeURIComponent(creatorId)}.json`, {
+            method: "DELETE"
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        } catch (err) {
+          console.warn("Firebase delete fallback to local vault:", err);
+        }
+      }
+
+      await idbDeleteRecord(IDB_STORE_CREATORS, creatorId).catch(() => {});
+
+      creatorList = creatorList.filter(c => c.id !== creatorId);
+      renderEverything();
+    }
+
+    async function writeMediaToStore(mediaItem) {
+      if (isCloudConnected && databaseUrl) {
+        try {
+          const res = await fetch(`${databaseUrl}/media/${encodeURIComponent(mediaItem.id)}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(mediaItem)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        } catch (err) {
+          console.warn("Firebase media write fallback to local vault:", err);
+          isCloudConnected = false;
+          updateSyncIndicators(false);
+        }
+      }
+
+      await idbPutRecord(IDB_STORE_MEDIA, mediaItem).catch(() => {});
+
+      mediaList = [mediaItem, ...mediaList.filter(m => m.id !== mediaItem.id)]
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      renderEverything();
+    }
+
+    async function removeMediaFromStore(mediaId) {
+      if (isCloudConnected && databaseUrl) {
+        try {
+          const res = await fetch(`${databaseUrl}/media/${encodeURIComponent(mediaId)}.json`, {
+            method: "DELETE"
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        } catch (err) {
+          console.warn("Firebase media delete fallback to local vault:", err);
+        }
+      }
+
+      await idbDeleteRecord(IDB_STORE_MEDIA, mediaId).catch(() => {});
+
+      mediaList = mediaList.filter(m => m.id !== mediaId);
+      renderEverything();
+    }
+
+    /* -----------------------------------------------------------------------
+       5. GALLERY RENDERING, FILTERS, SEARCH & HIDDEN /dev COMMAND
+    ------------------------------------------------------------------------ */
+    function renderEverything() {
+      updateGalleryMetrics();
+      renderGalleryGrid();
+      if (!document.getElementById("my-studio-modal").classList.contains("hidden")) {
+        renderCreatorPortfolio();
+      }
+      if (!document.getElementById("dev-panel-modal").classList.contains("hidden")) {
+        renderDeveloperPanel();
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function updateGalleryMetrics() {
+      const photos = mediaList.filter(m => m.type === "photo").length;
+      const videos = mediaList.filter(m => m.type === "video").length;
+
+      document.getElementById("stat-total-count").textContent = mediaList.length;
+      document.getElementById("stat-photos-count").textContent = photos;
+      document.getElementById("stat-videos-count").textContent = videos;
+      document.getElementById("stat-creators-count").textContent = creatorList.length;
+    }
+
+    window.setActiveFilter = function (pillName) {
+      activeFilter = pillName;
+      document.querySelectorAll(".filter-pill").forEach(btn => {
+        if (btn.dataset.pill === pillName) {
+          btn.className = "filter-pill px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold bg-espresso-900 text-silk-50 shadow-xs transition-all shrink-0";
+        } else {
+          btn.className = "filter-pill px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium bg-white text-espresso-800 hover:bg-silk-100 border border-gold-500/25 transition-all shrink-0";
+        }
+      });
+      renderGalleryGrid();
+    };
+
+    function bindSearchBar() {
+      const input = document.getElementById("global-search-input");
+      const clearBtn = document.getElementById("clear-search-btn");
+
+      input.addEventListener("input", (e) => {
+        const val = e.target.value;
+        searchTerm = val.trim().toLowerCase();
+        if (searchTerm.length > 0) {
+          clearBtn.classList.remove("hidden");
+        } else {
+          clearBtn.classList.add("hidden");
+        }
+        renderGalleryGrid();
+      });
+
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && input.value.trim().toLowerCase() === "/dev") {
+          e.preventDefault();
+          triggerDevCommand();
+        }
+      });
+    }
+
+    window.handleSearchFormSubmit = function (e) {
+      e.preventDefault();
+      const input = document.getElementById("global-search-input");
+      if (input.value.trim().toLowerCase() === "/dev") {
+        triggerDevCommand();
+      } else {
+        searchTerm = input.value.trim().toLowerCase();
+        renderGalleryGrid();
+      }
+    };
+
+    function triggerDevCommand() {
+      const input = document.getElementById("global-search-input");
+      input.value = "";
+      searchTerm = "";
+      document.getElementById("clear-search-btn").classList.add("hidden");
+      renderGalleryGrid();
+      openDevPanel();
+    }
+
+    window.clearSearchInput = function () {
+      const input = document.getElementById("global-search-input");
+      input.value = "";
+      searchTerm = "";
+      document.getElementById("clear-search-btn").classList.add("hidden");
+      renderGalleryGrid();
+    };
+
+    window.resetAllFilters = function () {
+      clearSearchInput();
+      setActiveFilter("All");
+    };
+
+    function renderGalleryGrid() {
+      const grid = document.getElementById("wedding-gallery-grid");
+      const emptyBox = document.getElementById("gallery-empty-state");
+      const searchBanner = document.getElementById("search-results-banner");
+
+      const filtered = mediaList.filter(item => {
+        let matchesPill = true;
+        if (activeFilter === "Photos") matchesPill = item.type === "photo";
+        else if (activeFilter === "Videos") matchesPill = item.type === "video";
+        else if (activeFilter !== "All") matchesPill = item.event === activeFilter;
+
+        const matchesSearch = !searchTerm ||
+          (item.title || "").toLowerCase().includes(searchTerm) ||
+          (item.event || "").toLowerCase().includes(searchTerm) ||
+          (item.creatorName || "").toLowerCase().includes(searchTerm) ||
+          (item.story || "").toLowerCase().includes(searchTerm);
+
+        return matchesPill && matchesSearch;
+      });
+
+      if (searchTerm) {
+        searchBanner.classList.remove("hidden");
+        document.getElementById("search-term-label").textContent = `"${searchTerm}"`;
+        document.getElementById("search-match-count").textContent = filtered.length;
+      } else {
+        searchBanner.classList.add("hidden");
+      }
+
+      if (filtered.length === 0) {
+        grid.classList.add("hidden");
+        grid.innerHTML = "";
+        emptyBox.classList.remove("hidden");
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+
+      emptyBox.classList.add("hidden");
+      grid.classList.remove("hidden");
+      grid.innerHTML = filtered.map(item => {
+        const isVideo = item.type === "video";
+        const safeUrl = escapeHtml(item.url);
+        const safeTitle = escapeHtml(item.title);
+        const safeCreator = escapeHtml(item.creatorName);
+        const safeRole = escapeHtml(translateRole(item.creatorRole || "Photographer"));
+        const safeEvent = escapeHtml(translateCategory(item.event));
+        const safeStory = item.story ? escapeHtml(item.story) : "";
+
+        return `
+          <article onclick="openLightboxModal('${escapeHtml(item.id)}')" class="masonry-item couture-card rounded-3xl overflow-hidden cursor-pointer group">
+            <div class="relative overflow-hidden bg-silk-100">
+              ${isVideo ? `
+                <video
+                  src="${safeUrl}"
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  onmouseover="this.play().catch(()=>{})"
+                  onmouseout="this.pause()"
+                  class="w-full h-auto max-h-[430px] object-cover transition-transform duration-700 group-hover:scale-105"
+                ></video>
+                <div class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-espresso-900/85 backdrop-blur-md border border-gold-400/40 text-gold-300 text-[10px] uppercase tracking-wider font-semibold flex items-center gap-1.5 shadow">
+                  <i data-lucide="play" class="w-3 h-3 fill-current"></i>
+                  <span>${escapeHtml(t("badgeVideo"))}</span>
+                </div>
+              ` : `
+                <img
+                  src="${safeUrl}"
+                  alt="${safeTitle}"
+                  loading="lazy"
+                  onerror="this.src='https://placehold.co/600x450/F4EFE6/8C6A30?text=Wedding+Photo'"
+                  class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-gold-500/30 text-espresso-900 text-[10px] uppercase tracking-wider font-semibold shadow-2xs">
+                  ${escapeHtml(t("badgePhoto"))}
+                </div>
+              `}
+
+              <div class="absolute top-3.5 left-3.5">
+                <span class="px-3 py-1 rounded-full text-[10px] uppercase tracking-widest font-semibold bg-white/92 backdrop-blur-md text-gold-700 border border-gold-500/30 shadow-2xs">
+                  ${safeEvent}
+                </span>
+              </div>
+            </div>
+
+            <div class="p-5">
+              <h3 class="font-serif text-[22px] font-semibold text-espresso-900 group-hover:text-gold-700 transition-colors leading-snug">
+                ${safeTitle}
+              </h3>
+
+              ${safeStory ? `<p class="text-xs text-taupe-500 mt-1.5 line-clamp-2 leading-relaxed">${safeStory}</p>` : ""}
+
+              <div class="mt-4 pt-3.5 border-t border-gold-500/15 flex items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-6 h-6 rounded-full bg-espresso-900 border border-gold-400/50 text-gold-300 font-serif font-semibold flex items-center justify-center text-xs shrink-0">
+                    ${safeCreator.charAt(0).toUpperCase()}
+                  </span>
+                  <div class="min-w-0">
+                    <span class="font-semibold text-espresso-900 truncate block leading-tight">${safeCreator}</span>
+                    <span class="text-[10px] text-taupe-400 block">${safeRole}</span>
+                  </div>
+                </div>
+                <span class="text-[11px] text-taupe-400 shrink-0">${formatTimeAgo(item.createdAt)}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    /* -----------------------------------------------------------------------
+       6. FULL-SCREEN GOLD-FRAMED LIGHTBOX & KEEPSAKE DOWNLOAD
+    ------------------------------------------------------------------------ */
+    window.openLightboxModal = function (id) {
+      const item = mediaList.find(m => m.id === id);
+      if (!item) return;
+
+      document.getElementById("lb-event-badge").textContent = translateCategory(item.event);
+      document.getElementById("lb-title").textContent = item.title;
+      document.getElementById("lb-creator-initial").textContent = item.creatorName.charAt(0).toUpperCase();
+      document.getElementById("lb-creator-name").textContent = item.creatorName;
+      document.getElementById("lb-creator-role").textContent = translateRole(item.creatorRole || "Photographer");
+      document.getElementById("lb-date-text").textContent = `${t("publishedOn")} ${new Date(item.createdAt).toLocaleString()}`;
+
+      const storyEl = document.getElementById("lb-story-note");
+      if (item.story && item.story.trim()) {
+        storyEl.textContent = item.story;
+        storyEl.classList.remove("hidden");
+      } else {
+        storyEl.textContent = "";
+        storyEl.classList.add("hidden");
+      }
+
+      const dlBtn = document.getElementById("lb-download-btn");
+      dlBtn.onclick = () => triggerMediaDownload(item);
+
+      const stage = document.getElementById("lb-media-stage");
+      const safeUrl = escapeHtml(item.url);
+
+      if (item.type === "video") {
+        stage.innerHTML = `
+          <video id="lb-active-video" src="${safeUrl}" controls autoplay playsinline class="max-h-[72vh] w-auto max-w-full"></video>
+        `;
+      } else {
+        stage.innerHTML = `
+          <img src="${safeUrl}" alt="${escapeHtml(item.title)}" class="max-h-[72vh] w-auto max-w-full object-contain" />
+        `;
+      }
+
+      document.getElementById("lightbox-modal").classList.remove("hidden");
+      if (window.lucide) window.lucide.createIcons();
+    };
+
+    window.closeLightbox = function () {
+      const vid = document.getElementById("lb-active-video");
+      if (vid) {
+        vid.pause();
+        vid.removeAttribute("src");
+        vid.load();
+      }
+      document.getElementById("lb-media-stage").innerHTML = "";
+      document.getElementById("lightbox-modal").classList.add("hidden");
+    };
+
+    function triggerMediaDownload(item) {
+      const slug = (item.title || "wedding-memory").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      const ext = item.type === "video" ? "mp4" : "jpg";
+      const a = document.createElement("a");
+      a.href = item.url;
+      a.download = `${slug}.${ext}`;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast(t("toastDownloadStart"), "success");
+    }
+
+    /* -----------------------------------------------------------------------
+       7. CREATOR ACCOUNTS & SESSION MANAGEMENT
+    ------------------------------------------------------------------------ */
+    function syncCreatorSession() {
+      const savedId = localStorage.getItem(ACTIVE_SESSION_KEY);
+      if (savedId) {
+        currentCreator = creatorList.find(c => c.id === savedId) || null;
+        if (!currentCreator) {
+          localStorage.removeItem(ACTIVE_SESSION_KEY);
+          closeMyStudioModal();
+        }
+      } else {
+        currentCreator = null;
+      }
+      renderHeaderCreatorButtons();
+    }
+
+    function renderHeaderCreatorButtons() {
+      const desktopBox = document.getElementById("desktop-header-actions");
+      const mobileBox = document.getElementById("mobile-header-actions");
+
+      if (currentCreator) {
+        const firstName = escapeHtml(currentCreator.name.split(" ")[0]);
+        desktopBox.innerHTML = `
+          <button onclick="setActiveFilter('Videos')" class="px-4 py-2.5 rounded-full bg-white hover:bg-silk-100 text-espresso-900 border border-gold-500/30 font-semibold text-xs sm:text-sm transition-all inline-flex items-center gap-1.5">
+            <i data-lucide="film" class="w-4 h-4 text-gold-600"></i>
+            <span>${escapeHtml(t("filterVideos"))}</span>
+          </button>
+          <button onclick="openMyStudioModal()" class="px-5 py-2.5 rounded-full gold-gradient-btn text-white font-semibold text-xs sm:text-sm shadow-sm inline-flex items-center gap-2">
+            <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+            <span>${escapeHtml(t("headerMyStudioBtn"))} (${firstName})</span>
+          </button>
+        `;
+        mobileBox.innerHTML = `
+          <button onclick="openMyStudioModal()" class="px-3 py-2 rounded-full gold-gradient-btn text-white font-semibold text-xs inline-flex items-center gap-1">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>${escapeHtml(t("navMyStudio"))}</span>
+          </button>
+        `;
+      } else {
+        desktopBox.innerHTML = `
+          <button onclick="setActiveFilter('Videos')" class="px-4 py-2.5 rounded-full bg-white hover:bg-silk-100 text-espresso-900 border border-gold-500/30 font-semibold text-xs sm:text-sm transition-all inline-flex items-center gap-1.5">
+            <i data-lucide="film" class="w-4 h-4 text-gold-600"></i>
+            <span>${escapeHtml(t("filterVideos"))}</span>
+          </button>
+          <button onclick="openCreatorStudioFlow()" class="px-5 py-2.5 rounded-full bg-espresso-900 hover:bg-gold-600 text-silk-50 font-semibold text-xs sm:text-sm shadow-sm transition-all inline-flex items-center gap-2">
+            <i data-lucide="camera" class="w-4 h-4 text-gold-300"></i>
+            <span>${escapeHtml(t("headerSignInBtn"))}</span>
+          </button>
+        `;
+        mobileBox.innerHTML = `
+          <button onclick="openCreatorStudioFlow()" class="px-3 py-2 rounded-full bg-espresso-900 text-silk-50 font-semibold text-xs inline-flex items-center gap-1">
+            <i data-lucide="camera" class="w-3.5 h-3.5 text-gold-300"></i>
+            <span>${escapeHtml(t("signInBtn"))}</span>
+          </button>
+        `;
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    window.openCreatorStudioFlow = function () {
+      if (currentCreator) {
+        openMyStudioModal();
+      } else {
+        switchCreatorAuthTab("login");
+        document.getElementById("creator-auth-modal").classList.remove("hidden");
+        if (window.lucide) window.lucide.createIcons();
+      }
+    };
+
+    window.closeCreatorAuthModal = function () {
+      document.getElementById("creator-auth-modal").classList.add("hidden");
+    };
+
+    window.switchCreatorAuthTab = function (mode) {
+      const loginForm = document.getElementById("creator-login-form");
+      const regForm = document.getElementById("creator-register-form");
+      const loginBtn = document.getElementById("auth-tab-login");
+      const regBtn = document.getElementById("auth-tab-register");
+
+      if (mode === "login") {
+        loginForm.classList.remove("hidden");
+        regForm.classList.add("hidden");
+        loginBtn.className = "py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso-900 shadow-2xs transition-all";
+        regBtn.className = "py-2 rounded-full text-xs sm:text-sm font-semibold text-taupe-500 hover:text-espresso-900 transition-all";
+      } else {
+        loginForm.classList.add("hidden");
+        regForm.classList.remove("hidden");
+        regBtn.className = "py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso-900 shadow-2xs transition-all";
+        loginBtn.className = "py-2 rounded-full text-xs sm:text-sm font-semibold text-taupe-500 hover:text-espresso-900 transition-all";
+      }
+    };
+
+    window.fillDemoCreatorCredentials = function () {
+      document.getElementById("login-identifier").value = "aarav@eternalvows.com";
+      document.getElementById("login-password").value = "demo";
+    };
+
+    window.handleCreatorRegister = async function (e) {
+      e.preventDefault();
+      const name = document.getElementById("reg-name").value.trim();
+      const phone = document.getElementById("reg-phone").value.trim();
+      const role = document.getElementById("reg-role").value;
+      const email = document.getElementById("reg-email").value.trim().toLowerCase();
+      const password = document.getElementById("reg-password").value;
+
+      const duplicate = creatorList.some(c => c.email.toLowerCase() === email || c.phone === phone);
+      if (duplicate) {
+        showToast(t("toastDuplicateAccount"), "error");
+        return;
+      }
+
+      const newAccount = {
+        id: "creator_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        name,
+        phone,
+        role,
+        email,
+        password,
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        await writeCreatorToStore(newAccount);
+        currentCreator = newAccount;
+        localStorage.setItem(ACTIVE_SESSION_KEY, currentCreator.id);
+
+        document.getElementById("creator-register-form").reset();
+        closeCreatorAuthModal();
+        renderHeaderCreatorButtons();
+        openMyStudioModal();
+        showToast(t("toastWelcomeNew", { name }), "success");
+      } catch (err) {
+        showToast(err.message || "Could not create account.", "error");
+      }
+    };
+
+    window.handleCreatorLogin = function (e) {
+      e.preventDefault();
+      const identifier = document.getElementById("login-identifier").value.trim().toLowerCase();
+      const password = document.getElementById("login-password").value;
+
+      const found = creatorList.find(
+        c => (c.email.toLowerCase() === identifier || c.phone.toLowerCase() === identifier) && c.password === password
+      );
+
+      if (!found) {
+        showToast(t("toastInvalidLogin"), "error");
+        return;
+      }
+
+      currentCreator = found;
+      localStorage.setItem(ACTIVE_SESSION_KEY, currentCreator.id);
+
+      document.getElementById("creator-login-form").reset();
+      closeCreatorAuthModal();
+      renderHeaderCreatorButtons();
+      openMyStudioModal();
+      showToast(t("toastWelcomeBack", { name: found.name }), "success");
+    };
+
+    window.handleCreatorLogout = function () {
+      currentCreator = null;
+      localStorage.removeItem(ACTIVE_SESSION_KEY);
+      closeMyStudioModal();
+      renderHeaderCreatorButtons();
+      showToast(t("toastSignedOut"), "info");
+    };
+
+    /* -----------------------------------------------------------------------
+       8. CREATOR STUDIO: UPLOAD & PERSONAL PORTFOLIO MANAGEMENT
+    ------------------------------------------------------------------------ */
+    window.openMyStudioModal = function () {
+      if (!currentCreator) return openCreatorStudioFlow();
+
+      document.getElementById("studio-user-initial").textContent = currentCreator.name.charAt(0).toUpperCase();
+      document.getElementById("studio-user-name").textContent = currentCreator.name;
+      document.getElementById("studio-user-role").textContent = translateRole(currentCreator.role || "Photographer");
+      document.getElementById("studio-user-meta").textContent = `${currentCreator.phone} • ${currentCreator.email}`;
+
+      renderCreatorPortfolio();
+      document.getElementById("my-studio-modal").classList.remove("hidden");
+      if (window.lucide) window.lucide.createIcons();
+    };
+
+    window.closeMyStudioModal = function () {
+      document.getElementById("my-studio-modal").classList.add("hidden");
+    };
+
+    window.toggleUploadSourceMode = function () {
+      const mode = document.getElementById("mem-source-mode").value;
+      const fileSec = document.getElementById("upload-file-section");
+      const urlSec = document.getElementById("upload-url-section");
+      const preview = document.getElementById("upload-live-preview");
+
+      preview.classList.add("hidden");
+      preview.innerHTML = "";
+
+      if (mode === "file") {
+        fileSec.classList.remove("hidden");
+        urlSec.classList.add("hidden");
+      } else {
+        fileSec.classList.add("hidden");
+        urlSec.classList.remove("hidden");
+      }
+    };
+
+    function bindFileDropzone() {
+      const zone = document.getElementById("file-dropzone");
+      const input = document.getElementById("mem-file-input");
+      if (!zone || !input) return;
+
+      ["dragenter", "dragover"].forEach(evt => {
+        zone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          zone.classList.add("border-gold-600", "bg-silk-100");
+        });
+      });
+
+      ["dragleave", "drop"].forEach(evt => {
+        zone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          zone.classList.remove("border-gold-600", "bg-silk-100");
+        });
+      });
+
+      zone.addEventListener("drop", (e) => {
+        if (e.dataTransfer?.files?.length) {
+          input.files = e.dataTransfer.files;
+          handleFileSelection({ target: input });
+        }
+      });
+    }
+
+    window.handleFileSelection = function (e) {
+      const file = e.target.files[0];
+      const nameLabel = document.getElementById("chosen-file-name");
+      const preview = document.getElementById("upload-live-preview");
+
+      if (!file) {
+        nameLabel.textContent = t("dropzonePrompt");
+        preview.classList.add("hidden");
+        return;
+      }
+
+      const mb = (file.size / (1024 * 1024)).toFixed(2);
+      nameLabel.textContent = `${file.name} (${mb} MB)`;
+      const objectUrl = URL.createObjectURL(file);
+      preview.classList.remove("hidden");
+
+      if (file.type.startsWith("video/")) {
+        preview.innerHTML = `<video src="${objectUrl}" muted controls class="max-h-44 w-full object-contain"></video>`;
+      } else {
+        preview.innerHTML = `<img src="${objectUrl}" alt="Selected preview" class="max-h-44 w-full object-contain" />`;
+      }
+    };
+
+    function optimizeImageForRealtimeDB(file, maxDim = 1360, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = () => reject(new Error("Could not process selected portrait."));
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => reject(new Error("Could not read selected file."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readCompactVideoAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const MAX_INLINE_VIDEO_BYTES = 6 * 1024 * 1024;
+        if (file.size > MAX_INLINE_VIDEO_BYTES) {
+          reject(new Error(t("toastVideoTooLarge")));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => resolve(ev.target.result);
+        reader.onerror = () => reject(new Error(t("toastVideoTooLarge")));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.handlePublishMemory = async function (e) {
+      e.preventDefault();
+      if (!currentCreator) return;
+
+      const title = document.getElementById("mem-title").value.trim();
+      const eventCategory = document.getElementById("mem-event").value;
+      const sourceMode = document.getElementById("mem-source-mode").value;
+      const story = document.getElementById("mem-story").value.trim();
+      const btn = document.getElementById("publish-memory-btn");
+
+      let finalUrl = "";
+      let finalType = "photo";
+
+      try {
+        btn.disabled = true;
+        btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>${escapeHtml(t("publishingBtn"))}</span>`;
+        if (window.lucide) window.lucide.createIcons();
+
+        if (sourceMode === "file") {
+          const file = document.getElementById("mem-file-input").files[0];
+          if (!file) {
+            showToast(t("toastSelectFileFirst"), "error");
+            return;
+          }
+          if (file.type.startsWith("video/")) {
+            finalType = "video";
+            finalUrl = await readCompactVideoAsDataURL(file);
+          } else {
+            finalType = "photo";
+            finalUrl = await optimizeImageForRealtimeDB(file, 1360, 0.82);
+          }
+        } else {
+          const urlVal = document.getElementById("mem-url-input").value.trim();
+          const urlType = document.getElementById("mem-url-media-type").value;
+          if (!urlVal) {
+            showToast(t("toastEnterUrlFirst"), "error");
+            return;
+          }
+          finalUrl = urlVal;
+          finalType = urlType;
+        }
+
+        const record = {
+          id: "mem_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+          title,
+          type: finalType,
+          event: eventCategory,
+          story,
+          url: finalUrl,
+          creatorId: currentCreator.id,
+          creatorName: currentCreator.name,
+          creatorRole: currentCreator.role || "Photographer",
+          createdAt: new Date().toISOString()
+        };
+
+        await writeMediaToStore(record);
+
+        document.getElementById("studio-upload-form").reset();
+        toggleUploadSourceMode();
+        document.getElementById("chosen-file-name").textContent = t("dropzonePrompt");
+        showToast(t("toastPublishSuccess"), "success");
+      } catch (err) {
+        showToast(err.message || "Upload failed.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i><span>${escapeHtml(t("publishNowBtn"))}</span>`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+    };
+
+    function renderCreatorPortfolio() {
+      if (!currentCreator) return;
+      const ownItems = mediaList.filter(m => m.creatorId === currentCreator.id);
+      document.getElementById("studio-personal-count").textContent = `${ownItems.length} ${ownItems.length === 1 ? t("itemCountSingle") : t("itemsCountSuffix")}`;
+
+      const grid = document.getElementById("studio-personal-grid");
+      if (ownItems.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white border border-dashed border-gold-500/35 rounded-2xl p-10 text-center">
+            <i data-lucide="image" class="w-8 h-8 text-gold-500/60 mx-auto mb-2"></i>
+            <p class="text-sm font-semibold text-espresso-900">${escapeHtml(t("noUploadsYetTitle"))}</p>
+            <p class="text-xs text-taupe-500 mt-1">${escapeHtml(t("noUploadsYetSubtitle"))}</p>
+          </div>
+        `;
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+
+      grid.innerHTML = ownItems.map(item => {
+        const isVideo = item.type === "video";
+        const safeUrl = escapeHtml(item.url);
+        return `
+          <div class="bg-white border border-gold-500/25 rounded-2xl overflow-hidden shadow-2xs flex flex-col">
+            <div class="relative h-36 bg-espresso-900 flex items-center justify-center overflow-hidden">
+              ${isVideo ? `
+                <video src="${safeUrl}" muted preload="metadata" class="w-full h-full object-cover"></video>
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-espresso-900/85 text-gold-300 border border-gold-400/40 text-[10px] font-semibold">
+                  ${escapeHtml(t("badgeVideo"))}
+                </span>
+              ` : `
+                <img src="${safeUrl}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" />
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/92 text-espresso-900 text-[10px] font-semibold">
+                  ${escapeHtml(t("badgePhoto"))}
+                </span>
+              `}
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider font-semibold text-gold-700">${escapeHtml(translateCategory(item.event))}</span>
+                <h4 class="font-serif text-lg font-semibold text-espresso-900 line-clamp-1 mt-0.5">${escapeHtml(item.title)}</h4>
+                <p class="text-[11px] text-taupe-400 mt-0.5">${formatTimeAgo(item.createdAt)}</p>
+              </div>
+              <button onclick="promptDeleteMemory('${escapeHtml(item.id)}', 'creator')" class="mt-3.5 w-full py-2 rounded-full bg-red-50 hover:bg-red-700 text-red-700 hover:text-white border border-red-200 text-xs font-semibold transition-all inline-flex items-center justify-center gap-1.5">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                <span>${escapeHtml(t("deleteFromAccountBtn"))}</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    /* -----------------------------------------------------------------------
+       9. HIDDEN DEVELOPER CONTROL SUITE (/dev)
+    ------------------------------------------------------------------------ */
+    window.openDevPanel = function () {
+      renderDeveloperPanel();
+      document.getElementById("dev-panel-modal").classList.remove("hidden");
+      showToast(t("toastDevUnlocked"), "info");
+    };
+
+    window.closeDevPanel = function () {
+      document.getElementById("dev-panel-modal").classList.add("hidden");
+    };
+
+    window.switchDevPanelTab = function (tab) {
+      const cBox = document.getElementById("dev-creators-container");
+      const mBox = document.getElementById("dev-media-container");
+      const cBtn = document.getElementById("dev-tab-btn-creators");
+      const mBtn = document.getElementById("dev-tab-btn-media");
+
+      if (tab === "creators") {
+        cBox.classList.remove("hidden");
+        mBox.classList.add("hidden");
+        cBtn.className = "py-2.5 px-2 text-xs sm:text-sm font-bold border-b-2 border-gold-600 text-gold-700 transition-colors";
+        mBtn.className = "py-2.5 px-2 text-xs sm:text-sm font-bold border-b-2 border-transparent text-taupe-500 hover:text-espresso-900 transition-colors";
+      } else {
+        cBox.classList.add("hidden");
+        mBox.classList.remove("hidden");
+        mBtn.className = "py-2.5 px-2 text-xs sm:text-sm font-bold border-b-2 border-gold-600 text-gold-700 transition-colors";
+        cBtn.className = "py-2.5 px-2 text-xs sm:text-sm font-bold border-b-2 border-transparent text-taupe-500 hover:text-espresso-900 transition-colors";
+      }
+    };
+
+    function renderDeveloperPanel() {
+      const photos = mediaList.filter(m => m.type === "photo").length;
+      const videos = mediaList.filter(m => m.type === "video").length;
+
+      document.getElementById("dev-metric-creators").textContent = creatorList.length;
+      document.getElementById("dev-metric-photos").textContent = photos;
+      document.getElementById("dev-metric-videos").textContent = videos;
+      document.getElementById("dev-metric-total").textContent = mediaList.length;
+      document.getElementById("dev-count-creators").textContent = creatorList.length;
+      document.getElementById("dev-count-media").textContent = mediaList.length;
+
+      // Render Creators & Users List
+      const creatorsBox = document.getElementById("dev-creators-container");
+      if (creatorList.length === 0) {
+        creatorsBox.innerHTML = `<div class="text-center py-10 text-taupe-500 text-sm">${escapeHtml(t("devNoCreators"))}</div>`;
+      } else {
+        creatorsBox.innerHTML = creatorList.map(c => {
+          const count = mediaList.filter(m => m.creatorId === c.id).length;
+          return `
+            <div class="bg-white border border-gold-500/25 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-full bg-espresso-900 border border-gold-400/50 text-gold-300 font-serif font-semibold flex items-center justify-center shrink-0">
+                  ${escapeHtml(c.name.charAt(0).toUpperCase())}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-espresso-900 text-sm sm:text-base">${escapeHtml(c.name)}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-silk-100 text-gold-700 border border-gold-500/25">${escapeHtml(translateRole(c.role || "Photographer"))}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">${count} ${escapeHtml(t("uploadsBadge"))}</span>
+                  </div>
+                  <div class="text-xs text-taupe-500 mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                    <span>${escapeHtml(t("phoneText"))}: <strong class="text-espresso-900">${escapeHtml(c.phone)}</strong></span>
+                    <span>${escapeHtml(t("emailText"))}: <strong class="text-espresso-900">${escapeHtml(c.email)}</strong></span>
+                  </div>
+                </div>
+              </div>
+
+              <button onclick="promptRemoveCreator('${escapeHtml(c.id)}')" class="px-4 py-2 rounded-full bg-red-700 hover:bg-red-800 text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5 self-end sm:self-center shrink-0">
+                <i data-lucide="user-x" class="w-3.5 h-3.5"></i>
+                <span>${escapeHtml(t("removeUserBtn"))}</span>
+              </button>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Render Media Moderation Grid
+      const mediaBox = document.getElementById("dev-media-container");
+      if (mediaList.length === 0) {
+        mediaBox.innerHTML = `<div class="col-span-full text-center py-10 text-taupe-500 text-sm">${escapeHtml(t("devNoMedia"))}</div>`;
+      } else {
+        mediaBox.innerHTML = mediaList.map(item => {
+          const isVideo = item.type === "video";
+          const safeUrl = escapeHtml(item.url);
+          const typeLabel = isVideo ? t("badgeVideo") : t("badgePhoto");
+          return `
+            <div class="bg-white border border-gold-500/25 rounded-2xl overflow-hidden shadow-2xs flex flex-col">
+              <div class="relative h-40 bg-espresso-900 flex items-center justify-center">
+                ${isVideo ? `
+                  <video src="${safeUrl}" controls preload="metadata" class="w-full h-full object-cover"></video>
+                ` : `
+                  <img src="${safeUrl}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" />
+                `}
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/92 text-espresso-900 text-[10px] font-bold uppercase">
+                  ${escapeHtml(typeLabel)} • ${escapeHtml(translateCategory(item.event))}
+                </span>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between">
+                <div>
+                  <h4 class="font-serif text-lg font-semibold text-espresso-900 line-clamp-1">${escapeHtml(item.title)}</h4>
+                  <p class="text-xs text-taupe-500 mt-0.5">${escapeHtml(t("creatorText"))}: <strong class="text-espresso-900">${escapeHtml(item.creatorName)}</strong></p>
+                  <p class="text-[11px] text-taupe-400 mt-0.5">${new Date(item.createdAt).toLocaleString()}</p>
+                </div>
+                <div class="mt-3.5 flex items-center gap-2">
+                  <button onclick="openLightboxModal('${escapeHtml(item.id)}')" class="flex-1 py-2 rounded-full bg-silk-100 hover:bg-silk-200 text-espresso-900 text-xs font-semibold transition-colors inline-flex items-center justify-center gap-1">
+                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                    <span>${escapeHtml(t("viewBtn"))}</span>
+                  </button>
+                  <button onclick="promptDeleteMemory('${escapeHtml(item.id)}', 'dev')" class="flex-1 py-2 rounded-full bg-red-700 hover:bg-red-800 text-white text-xs font-semibold transition-colors inline-flex items-center justify-center gap-1">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    <span>${escapeHtml(t("deleteMediaBtn"))}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    /* -----------------------------------------------------------------------
+       10. CONFIRMATION DIALOG & DELETION HANDLERS
+    ------------------------------------------------------------------------ */
+    let activeConfirmFn = null;
+
+    function showConfirmDialog(title, message, actionLabel, onConfirm) {
+      document.getElementById("confirm-dialog-title").textContent = title;
+      document.getElementById("confirm-dialog-msg").textContent = message;
+      const btn = document.getElementById("confirm-dialog-action-btn");
+      btn.textContent = actionLabel;
+      activeConfirmFn = onConfirm;
+      btn.onclick = async () => {
+        if (activeConfirmFn) await activeConfirmFn();
+        closeConfirmDialog();
+      };
+      document.getElementById("confirm-dialog").classList.remove("hidden");
+    }
+
+    window.closeConfirmDialog = function () {
+      document.getElementById("confirm-dialog").classList.add("hidden");
+      activeConfirmFn = null;
+    };
+
+    window.promptDeleteMemory = function (mediaId, sourceRole) {
+      const target = mediaList.find(m => m.id === mediaId);
+      if (!target) return;
+
+      showConfirmDialog(
+        t("confirmDeleteTitle"),
+        t("confirmDeleteMsg", { title: target.title }),
+        t("deleteBtn"),
+        async () => {
+          try {
+            await removeMediaFromStore(mediaId);
+            showToast(t("toastDeleteSuccess"), "info");
+          } catch (err) {
+            showToast(err.message || "Could not delete.", "error");
+          }
+        }
+      );
+    };
+
+    window.promptRemoveCreator = function (creatorId) {
+      const target = creatorList.find(c => c.id === creatorId);
+      if (!target) return;
+
+      showConfirmDialog(
+        t("confirmRemoveCreatorTitle"),
+        t("confirmRemoveCreatorMsg", { name: target.name, phone: target.phone }),
+        t("removeCreatorAction"),
+        async () => {
+          try {
+            await removeCreatorFromStore(creatorId);
+
+            if (currentCreator && currentCreator.id === creatorId) {
+              currentCreator = null;
+              localStorage.removeItem(ACTIVE_SESSION_KEY);
+              closeMyStudioModal();
+              renderHeaderCreatorButtons();
+            }
+
+            const ownedMedia = mediaList.filter(m => m.creatorId === creatorId);
+            for (const item of ownedMedia) {
+              await removeMediaFromStore(item.id);
+            }
+
+            showToast(t("toastCreatorRemoved", { name: target.name, count: ownedMedia.length }), "info");
+          } catch (err) {
+            showToast(err.message || "Could not remove user.", "error");
+          }
+        }
+      );
+    };
+
+    /* -----------------------------------------------------------------------
+       11. TOAST NOTIFICATIONS & UTILITIES
+    ------------------------------------------------------------------------ */
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+
+      const theme = {
+        success: "bg-espresso-900 text-gold-300 border-gold-500/40",
+        error: "bg-red-900 text-white border-red-600",
+        info: "bg-espresso-900 text-silk-50 border-gold-500/30"
+      };
+
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium animate-modal flex items-center gap-2.5 ${theme[type] || theme.info}`;
+      el.innerHTML = `<span class="flex-1">${escapeHtml(message)}</span>`;
+
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(6px)";
+        el.style.transition = "all 0.25s ease";
+        setTimeout(() => el.remove(), 260);
+      }, 3600);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatTimeAgo(iso) {
+      const sec = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);
+      if (sec < 60) return t("justNow");
+      const min = Math.floor(sec / 60);
+      if (min < 60) return `${min}${t("minAgo")}`;
+      const hr = Math.floor(min / 60);
+      if (hr < 24) return `${hr}${t("hrAgo")}`;
+      const day = Math.floor(hr / 24);
+      return `${day}${t("dayAgo")}`;
+    }
+
+    // Close open modals on Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeLightbox();
+        closeCreatorAuthModal();
+        closeMyStudioModal();
+        closeDevPanel();
+        closeConfirmDialog();
+        document.getElementById("lang-menu-desktop")?.classList.add("hidden");
+        document.getElementById("lang-menu-mobile")?.classList.add("hidden");
+      }
+    });
+
+    // Boot Application
+    document.documentElement.lang = currentLang;
+    applyTranslationsToDOM();
+    bindSearchBar();
+    bindFileDropzone();
+    renderHeaderCreatorButtons();
+    initDataLayer();
+  </script>
+</body>
+</html>
